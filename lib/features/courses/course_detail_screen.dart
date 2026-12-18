@@ -19,30 +19,31 @@ import '../../core/services/supabase_service.dart';
 import '../../core/services/razorpay_service.dart';
 import '../../core/error/app_exception.dart';
 import '../../core/providers.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─────────────────────────────────────────────
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const primaryDark = Color(0xFF102A63);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const primaryDark = AppColors.secondary;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
-  static const warning = Color(0xFFF59E0B);
-  static const indigo = Color(0xFF6366F1);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
+  static const warning = AppColors.warning;
+  static const indigo = AppColors.secondary;
 
   static const double s2 = 2;
   static const double s4 = 4;
@@ -339,7 +340,7 @@ class _CourseHeader extends ConsumerWidget {
                       child: Text(
                         subjectBadge,
                         style: const TextStyle(
-                          color: DS.primary,
+                          color: AppColors.primaryText,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
@@ -353,7 +354,7 @@ class _CourseHeader extends ConsumerWidget {
                           vertical: DS.s4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE8EDF9),
+                          color: AppColors.primaryLight,
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(color: DS.warning, width: 1),
                         ),
@@ -472,7 +473,7 @@ class _CourseHeader extends ConsumerWidget {
                       height: 32,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF2B5BB8), DS.primary],
+                          colors: [AppColors.primary, DS.primary],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
@@ -502,7 +503,7 @@ class _CourseHeader extends ConsumerWidget {
                     Text(
                       course.educatorName ?? 'Instructor',
                       style: const TextStyle(
-                        color: DS.primary,
+                        color: AppColors.primaryText,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -675,7 +676,7 @@ class _FavouriteButton extends StatelessWidget {
           padding: const EdgeInsets.all(DS.s8),
           child: Icon(
             isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-            color: isFav ? const Color(0xFFFF4D6D) : Colors.white,
+            color: isFav ? AppColors.error : Colors.white,
             size: 20,
           ),
         ),
@@ -720,7 +721,7 @@ class _AboutTab extends StatelessWidget {
                     child: Text(
                       tag,
                       style: const TextStyle(
-                        color: DS.primary,
+                        color: AppColors.primaryText,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1226,7 +1227,7 @@ class _RatingsSectionState extends ConsumerState<_RatingsSection> {
                           gradient: (_selectedRating == 0 || _submitting)
                               ? null
                               : const LinearGradient(
-                                  colors: [Color(0xFF2B5BB8), DS.primary],
+                                  colors: [AppColors.primary, DS.primary],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 ),
@@ -1693,7 +1694,7 @@ class _PdfsTab extends ConsumerWidget {
                   vertical: DS.s12,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8EDF9),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(DS.radiusMd),
                   border: Border.all(color: DS.primary.withValues(alpha: 0.30)),
                 ),
@@ -1717,7 +1718,7 @@ class _PdfsTab extends ConsumerWidget {
                       child: Text(
                         'Enroll to unlock all PDFs for this course.',
                         style: TextStyle(
-                          color: DS.primary,
+                          color: AppColors.primaryText,
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
                           height: 1.4,
@@ -2296,7 +2297,7 @@ class _EnrollBarState extends ConsumerState<_EnrollBar> {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF2B5BB8), DS.primary],
+                    colors: [AppColors.primary, DS.primary],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -2366,7 +2367,7 @@ class _EnrollBarState extends ConsumerState<_EnrollBar> {
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF2B5BB8), DS.primary],
+          colors: [AppColors.primary, DS.primary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -2404,7 +2405,7 @@ class _EnrollBarState extends ConsumerState<_EnrollBar> {
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF34D399), DS.success],
+          colors: [AppColors.success, DS.success],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -2474,7 +2475,7 @@ class _EnrollBarState extends ConsumerState<_EnrollBar> {
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF2B5BB8), DS.primary],
+                colors: [AppColors.primary, DS.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),

@@ -5,6 +5,7 @@ import 'package:file_saver/file_saver.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import '../../core/error/app_exception.dart';
+import '../../core/theme/colors.dart';
 import '../../core/services/supabase_service.dart';
 import '../../skeleton_loading/test_response_sheet_skeleton.dart';
 import 'data/question_image_resolver.dart';
@@ -223,7 +224,7 @@ class _TestResponseSheetScreenState extends State<TestResponseSheetScreen> {
           pageFormat: PdfPageFormat.a4,
           build: (_) => [
             pw.Text(
-              'BANSAL CLASSES - RESPONSE SHEET',
+              'VIDHIGYA - RESPONSE SHEET',
               style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold),
             ),
             pw.SizedBox(height: 4),
@@ -291,7 +292,7 @@ class _TestResponseSheetScreenState extends State<TestResponseSheetScreen> {
       );
       final bytes = await doc.save();
       await FileSaver.instance.saveAs(
-        name: 'Bansal_Response_Sheet_${widget.attemptId}',
+        name: 'Vidhigya_Response_Sheet_${widget.attemptId}',
         bytes: bytes,
         ext: 'pdf',
         mimeType: MimeType.pdf,
@@ -643,7 +644,7 @@ class _ResponseCardState extends State<_ResponseCard> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    color: DS.primary,
+                    color: AppColors.primaryText,
                   ),
                 ),
               ),
@@ -789,7 +790,7 @@ class _ResponseCardState extends State<_ResponseCard> {
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
-                      color: DS.primary,
+                      color: AppColors.primaryText,
                     ),
                   ),
                 ],

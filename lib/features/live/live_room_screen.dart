@@ -4,8 +4,10 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../core/supabase/supabase_client.dart' show realtimeEnabled;
 import 'data/live_providers.dart';
 import 'data/models/live_class.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Chat message model ─────────────────────────────────────────────────────────
 
@@ -64,6 +66,7 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
   }
 
   void _subscribeRealtime() {
+    if (!realtimeEnabled) return;
     final client = Supabase.instance.client;
     _channel = client
         .channel('live_class_${widget.classId}')
@@ -92,13 +95,13 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
 
     return async.when(
       loading: () => const Scaffold(
-        backgroundColor: Color(0xFF0A0A0F),
+        backgroundColor: AppColors.darkBackground,
         body: Center(
-          child: CircularProgressIndicator(color: Color(0xFF6366F1)),
+          child: CircularProgressIndicator(color: AppColors.secondary),
         ),
       ),
       error: (e, _) => Scaffold(
-        backgroundColor: const Color(0xFF0A0A0F),
+        backgroundColor: AppColors.darkBackground,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           leading: IconButton(
@@ -178,7 +181,7 @@ class _WaitingRoom extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: const Color(0xFF0A0A0F),
+        backgroundColor: AppColors.darkBackground,
         body: Stack(
           children: [
             Container(
@@ -186,7 +189,7 @@ class _WaitingRoom extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment(0, -0.3),
                   radius: 1.2,
-                  colors: [Color(0xFF1A1035), Color(0xFF0A0A0F)],
+                  colors: [AppColors.darkSurface, AppColors.darkBackground],
                 ),
               ),
             ),
@@ -237,19 +240,15 @@ class _WaitingRoom extends StatelessWidget {
                                 height: 96,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: const Color(
-                                    0xFF6366F1,
-                                  ).withValues(alpha: 0.15),
+                                  color: AppColors.secondary.withValues(alpha: 0.15),
                                   border: Border.all(
-                                    color: const Color(
-                                      0xFF6366F1,
-                                    ).withValues(alpha: 0.4),
+                                    color: AppColors.secondary.withValues(alpha: 0.4),
                                     width: 1.5,
                                   ),
                                 ),
                                 child: const Icon(
                                   Icons.sensors_rounded,
-                                  color: Color(0xFF818CF8),
+                                  color: AppColors.secondaryOnDark,
                                   size: 44,
                                 ),
                               ),
@@ -455,6 +454,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
           _scrollToBottom();
         });
 
+    if (!realtimeEnabled) return;
     _chatChannel = client
         .channel('chat_${widget.lc.id}')
         .onPostgresChanges(
@@ -498,19 +498,33 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
     setState(() => _sending = true);
     _chatCtrl.clear();
     try {
-      await client.from('live_class_messages').insert({
+      final row = {
         'class_id': widget.lc.id,
         'user_id': uid,
         'display_name': _myDisplayName ?? 'Student',
         'is_teacher': false,
         'message': text,
-      });
+      };
+      if (realtimeEnabled) {
+        await client.from('live_class_messages').insert(row);
+      } else {
+        // Development mode has no realtime echo — show the message locally.
+        final saved = await client
+            .from('live_class_messages')
+            .insert(row)
+            .select()
+            .single();
+        if (mounted) {
+          setState(() => _messages.add(_ChatMsg.fromJson(saved)));
+          _scrollToBottom();
+        }
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Failed to send: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.error,
           ),
         );
       }
@@ -527,7 +541,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
           content: Text(
             'No meeting link set yet. Please wait for the teacher.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
       return;
@@ -552,7 +566,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: Scaffold(
-          backgroundColor: const Color(0xFF0A0A0F),
+          backgroundColor: AppColors.darkBackground,
           body: _zoomOpen
               ? _buildZoomWebView(context)
               : _chatOpen
@@ -573,7 +587,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
         children: [
           // Top bar
           Container(
-            color: const Color(0xFF111827),
+            color: AppColors.textPrimary,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               child: Row(
@@ -604,7 +618,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEF4444),
+                      color: AppColors.error,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: const Row(
@@ -656,7 +670,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.2,
-              colors: [Color(0xFF1A1035), Color(0xFF0A0A0F)],
+              colors: [AppColors.darkSurface, AppColors.darkBackground],
             ),
           ),
         ),
@@ -695,7 +709,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEF4444),
+                        color: AppColors.error,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: const Row(
@@ -730,19 +744,15 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                           height: 96,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: const Color(
-                              0xFF2D8CFF,
-                            ).withValues(alpha: 0.15),
+                            color: AppColors.primary.withValues(alpha: 0.15),
                             border: Border.all(
-                              color: const Color(
-                                0xFF2D8CFF,
-                              ).withValues(alpha: 0.4),
+                              color: AppColors.primary.withValues(alpha: 0.4),
                               width: 1.5,
                             ),
                           ),
                           child: const Icon(
                             Icons.videocam_rounded,
-                            color: Color(0xFF2D8CFF),
+                            color: AppColors.primary,
                             size: 44,
                           ),
                         ),
@@ -813,7 +823,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                               ),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF2D8CFF),
+                              backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
                               disabledBackgroundColor: Colors.white12,
                               disabledForegroundColor: Colors.white38,
@@ -870,8 +880,8 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                       icon: const Icon(Icons.call_end_rounded, size: 18),
                       label: const Text('Leave'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFFEF4444),
-                        side: const BorderSide(color: Color(0xFFEF4444)),
+                        foregroundColor: AppColors.error,
+                        side: const BorderSide(color: AppColors.error),
                         minimumSize: const Size(0, 48),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -924,7 +934,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEF4444),
+                      color: AppColors.error,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: const Row(
@@ -1014,7 +1024,7 @@ class _ZoomLiveRoomState extends State<_ZoomLiveRoom> {
                       width: 42,
                       height: 42,
                       decoration: const BoxDecoration(
-                        color: Color(0xFF6366F1),
+                        color: AppColors.secondary,
                         shape: BoxShape.circle,
                       ),
                       child: _sending
@@ -1085,7 +1095,7 @@ class _ChatBubble extends StatelessWidget {
             CircleAvatar(
               radius: 14,
               backgroundColor: msg.isTeacher
-                  ? const Color(0xFF6366F1)
+                  ? AppColors.secondary
                   : Colors.white.withValues(alpha: 0.15),
               child: Text(
                 msg.displayName.isNotEmpty
@@ -1116,7 +1126,7 @@ class _ChatBubble extends StatelessWidget {
                           msg.displayName,
                           style: TextStyle(
                             color: msg.isTeacher
-                                ? const Color(0xFF818CF8)
+                                ? AppColors.secondaryOnDark
                                 : Colors.white54,
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -1130,7 +1140,7 @@ class _ChatBubble extends StatelessWidget {
                               vertical: 1,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1),
+                              color: AppColors.secondary,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: const Text(
@@ -1153,7 +1163,7 @@ class _ChatBubble extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isMe
-                        ? const Color(0xFF6366F1)
+                        ? AppColors.secondary
                         : Colors.white.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(16),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 class NotificationSkeleton extends StatelessWidget {
   const NotificationSkeleton({super.key});
@@ -141,6 +142,6 @@ class _SkeletonBox extends StatelessWidget {
 }
 
 class _SkeletonColors {
-  static const base = Color(0xFFF2ECE8);
-  static const highlight = Color(0xFFE9E1DC);
+  static const base = AppColors.border;
+  static const highlight = AppColors.borderStrong;
 }

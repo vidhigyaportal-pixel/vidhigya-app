@@ -23,23 +23,23 @@ import '../profile/data/profile_providers.dart';
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFEAF0FC);
-  static const primaryDark = Color(0xFF102A63);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.secondaryLight;
+  static const primaryDark = AppColors.secondary;
 
-  static const background = Color(0xFFF5F6FA);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.surfaceAlt;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
 
   static const double s4 = 4;
   static const double s6 = 6;
@@ -431,7 +431,7 @@ class _ProfileDashboardScreenState
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: AppColors.ink,
+                color: AppColors.textPrimary,
                 letterSpacing: -0.3,
               ),
             ),
@@ -559,14 +559,14 @@ class _Label extends StatelessWidget {
     style: const TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w700,
-      color: AppColors.ink,
+      color: AppColors.secondary,
       letterSpacing: 0.2,
     ),
   );
 }
 
 const _cardShadow = [
-  BoxShadow(color: Color(0x1F102A5C), blurRadius: 14, offset: Offset(0, 5)),
+  BoxShadow(color: AppColors.shadowMedium, blurRadius: 14, offset: Offset(0, 5)),
 ];
 
 // ─────────────────────────────────────────────
@@ -617,11 +617,11 @@ class _HeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 22, 16, 22),
       decoration: BoxDecoration(
-        color: AppColors.deepNavy,
+        color: AppColors.secondary,
         borderRadius: BorderRadius.circular(22),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x33102A5C),
+            color: AppColors.shadowStrong,
             blurRadius: 20,
             offset: Offset(0, 8),
           ),
@@ -640,7 +640,7 @@ class _HeroCard extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xFF2F5EA8),
+                    color: AppColors.secondaryMid,
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.7),
                       width: 1.5,
@@ -691,7 +691,7 @@ class _HeroCard extends StatelessWidget {
                           child: const Icon(
                             LucideIcons.camera,
                             size: 14,
-                            color: AppColors.deepNavy,
+                            color: AppColors.secondary,
                           ),
                         ),
                       ),
@@ -709,7 +709,7 @@ class _HeroCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF3C6DC4),
+                  color: AppColors.secondaryMid,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Text(
@@ -749,7 +749,7 @@ class _Chip extends StatelessWidget {
     constraints: const BoxConstraints(minWidth: 52),
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
     decoration: BoxDecoration(
-      color: const Color(0xFF0A1C42),
+      color: AppColors.secondaryDark,
       borderRadius: BorderRadius.circular(6),
       border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
     ),
@@ -783,22 +783,22 @@ class _StatsRow extends ConsumerWidget {
     final tiles = <Widget>[
       _StatTile(
         icon: LucideIcons.flame,
-        color: AppColors.orange,
-        tint: const Color(0xFFFDEBD9),
+        color: AppColors.primary,
+        tint: AppColors.primaryLight,
         label: 'Day streak',
         value: _v(streak, (v) => '$v'),
       ),
       _StatTile(
         icon: LucideIcons.clipboardList,
-        color: const Color(0xFF6366F1),
-        tint: const Color(0xFFECEBFC),
+        color: AppColors.secondary,
+        tint: AppColors.secondaryLight,
         label: 'Tests',
         value: _v(tests, (v) => '$v'),
       ),
       _StatTile(
         icon: LucideIcons.target,
         color: DS.success,
-        tint: const Color(0xFFDDF5EC),
+        tint: AppColors.successLight,
         label: 'Accuracy',
         value: _v(accuracy, (v) => v == null ? '—' : '$v%'),
       ),
@@ -854,7 +854,7 @@ class _StatTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: AppColors.border),
         boxShadow: _cardShadow,
       ),
       child: Column(
@@ -877,7 +877,7 @@ class _StatTile extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: AppColors.ink,
+                color: AppColors.textPrimary,
               ),
             ),
           ),
@@ -971,7 +971,7 @@ class _PerformanceCard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: AppColors.border),
         boxShadow: _cardShadow,
       ),
       child: Column(
@@ -985,7 +985,7 @@ class _PerformanceCard extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.ink,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),
@@ -994,7 +994,7 @@ class _PerformanceCard extends ConsumerWidget {
                   onTap: () => ref.invalidate(testReportHistoryProvider),
                   child: const Text(
                     'Retry',
-                    style: TextStyle(fontSize: 10, color: AppColors.primary),
+                    style: TextStyle(fontSize: 10, color: AppColors.primaryText),
                   ),
                 )
               else
@@ -1036,7 +1036,7 @@ class _PerformanceCard extends ConsumerWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: AppColors.ink,
+              color: AppColors.textPrimary,
             ),
           ),
           if (latest != null && latest.totalMarks > 0)
@@ -1044,7 +1044,7 @@ class _PerformanceCard extends ConsumerWidget {
               padding: const EdgeInsets.only(left: 50),
               child: Text(
                 '/ ${_num(latest.totalMarks)}',
-                style: const TextStyle(fontSize: 7, color: AppColors.ink),
+                style: const TextStyle(fontSize: 7, color: AppColors.textPrimary),
               ),
             ),
           const SizedBox(height: 14),
@@ -1079,7 +1079,7 @@ class _ScoreChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const line = Color(0xFF3B5BA9);
+    const line = AppColors.secondaryMid;
     // The trend line draws itself left to right, as in the reference video:
     // a clip that widens over the chart, so the chart itself never relayouts.
     return Semantics(
@@ -1122,7 +1122,7 @@ class _ScoreChart extends StatelessWidget {
             dotData: const FlDotData(show: false),
             belowBarData: BarAreaData(
               show: true,
-              color: const Color(0xFFE6EEFB),
+              color: AppColors.secondaryLight,
             ),
           ),
         ],
@@ -1168,7 +1168,7 @@ class _ReportRow extends StatelessWidget {
               width: 42,
               height: 42,
               decoration: BoxDecoration(
-                color: AppColors.tileBlue,
+                color: AppColors.secondaryLight,
                 borderRadius: BorderRadius.circular(DS.radiusMd),
               ),
               child: const Icon(
@@ -1189,7 +1189,7 @@ class _ReportRow extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -1215,7 +1215,7 @@ class _ReportRow extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: AppColors.primaryText,
                   ),
                 ),
                 Text(
@@ -1569,7 +1569,7 @@ class _PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color startColor = saved ? DS.success : DS.primary;
-    final Color endColor = saved ? const Color(0xFF059669) : DS.primaryDark;
+    final Color endColor = saved ? AppColors.successDark : DS.primaryDark;
 
     return SizedBox(
       height: 52,
@@ -1648,7 +1648,7 @@ class _AccountRow extends StatelessWidget {
     this.destructive = false,
   });
 
-  static const _danger = Color(0xFFE5484D);
+  static const _danger = AppColors.error;
 
   @override
   Widget build(BuildContext context) {
@@ -1656,7 +1656,7 @@ class _AccountRow extends StatelessWidget {
     return Pressable(
       pressedScale: 0.97,
       child: Material(
-        color: AppColors.tileBlue,
+        color: AppColors.secondaryLight,
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onTap,
@@ -1678,7 +1678,7 @@ class _AccountRow extends StatelessWidget {
                           width: 20,
                           height: 20,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFDE2E2),
+                            color: AppColors.errorLight,
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: const Icon(
@@ -1687,7 +1687,7 @@ class _AccountRow extends StatelessWidget {
                             color: _danger,
                           ),
                         )
-                      : Icon(icon, size: 18, color: AppColors.ink),
+                      : Icon(icon, size: 18, color: AppColors.textPrimary),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -1696,7 +1696,7 @@ class _AccountRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w400,
-                      color: destructive ? _danger : AppColors.ink,
+                      color: destructive ? _danger : AppColors.textPrimary,
                     ),
                   ),
                 ),

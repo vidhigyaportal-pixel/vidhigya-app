@@ -6,21 +6,22 @@ import 'package:go_router/go_router.dart';
 import '../../core/error/app_exception.dart';
 import 'data/auth_repository.dart';
 import '../../core/providers.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // Reuse same design tokens as login/signup
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
 
   static const double s4 = 4;
   static const double s8 = 8;
@@ -526,7 +527,7 @@ class _OtpCard extends StatelessWidget {
                       : const Text(
                           'Resend',
                           style: TextStyle(
-                            color: DS.primary,
+                            color: AppColors.primaryText,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
@@ -624,7 +625,7 @@ class _VerifyButton extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: active
               ? const LinearGradient(
-                  colors: [Color(0xFF2B5BB8), DS.primary],
+                  colors: [AppColors.primary, DS.primary],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 )

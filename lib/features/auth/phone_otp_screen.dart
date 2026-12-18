@@ -4,15 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import 'data/auth_repository.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 abstract class _C {
-  static const primary = Color(0xFF193F8F);
-  static const surface = Color(0xFFF9FAFB);
-  static const border = Color(0xFFE5E7EB);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const textPrimary = Color(0xFF111827);
-  static const textSub = Color(0xFF6B7280);
-  static const error = Color(0xFFEF4444);
+  static const primary = AppColors.primary;
+  static const surface = AppColors.surfaceAlt;
+  static const border = AppColors.border;
+  static const primaryLight = AppColors.primaryLight;
+  static const textPrimary = AppColors.textPrimary;
+  static const textSub = AppColors.textSecondary;
+  static const error = AppColors.error;
 }
 
 const _kOtpLength = 6;
@@ -98,6 +99,20 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
       if (!mounted) return;
       ref.read(authStateProvider.notifier).refresh();
       ref.read(needsProfileSetupProvider.notifier).state = !hasCompletedProfile;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Row(
+            children: [
+              Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
+              SizedBox(width: 10),
+              Text('Login successful'),
+            ],
+          ),
+          backgroundColor: AppColors.success,
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(seconds: 2),
+        ),
+      );
       context.go(hasCompletedProfile ? '/home' : '/profile-setup');
     } catch (e) {
       if (!mounted) return;
@@ -179,7 +194,7 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(48, 0, 48, 0),
                   child: Image.asset(
-                    'assets/images/otp.png',
+                    'assets/images/otpNew.png',
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -217,7 +232,7 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
                             TextSpan(
                               text: maskedPhone,
                               style: const TextStyle(
-                                color: _C.primary,
+                                color: AppColors.primaryText,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -266,7 +281,7 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _C.primary,
                             foregroundColor: Colors.white,
-                            disabledBackgroundColor: const Color(0xFFE5E7EB),
+                            disabledBackgroundColor: AppColors.border,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -321,7 +336,7 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
                                       'Resend OTP',
                                       style: TextStyle(
                                         fontSize: 13.5,
-                                        color: _C.primary,
+                                        color: AppColors.primaryText,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),

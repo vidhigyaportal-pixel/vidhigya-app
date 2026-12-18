@@ -125,12 +125,12 @@ class _CirclesPainter extends CustomPainter {
   // is 402 × 874, the same proportions and final layout).
   static const _frame = Size(395, 858);
   static const _circles = <(Rect, Color)>[
-    (Rect.fromLTRB(227, 84, 364, 229), AppColors.bgBlue),
-    (Rect.fromLTRB(90, 206, 206, 323), AppColors.bgPeach),
-    (Rect.fromLTRB(232, 344, 352, 472), AppColors.bgBlue),
-    (Rect.fromLTRB(89, 487, 190, 590), AppColors.bgPeach),
-    (Rect.fromLTRB(212, 600, 333, 728), AppColors.bgBlue),
-    (Rect.fromLTRB(86, 694, 187, 798), AppColors.bgPeach),
+    (Rect.fromLTRB(227, 84, 364, 229), AppColors.bgCircleCool),
+    (Rect.fromLTRB(90, 206, 206, 323), AppColors.bgCircleWarm),
+    (Rect.fromLTRB(232, 344, 352, 472), AppColors.bgCircleCool),
+    (Rect.fromLTRB(89, 487, 190, 590), AppColors.bgCircleWarm),
+    (Rect.fromLTRB(212, 600, 333, 728), AppColors.bgCircleCool),
+    (Rect.fromLTRB(86, 694, 187, 798), AppColors.bgCircleWarm),
   ];
 
   // Fade schedule measured frame by frame from bg_screen.mp4: circle i starts
@@ -149,7 +149,7 @@ class _CirclesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = AppColors.background);
+    canvas.drawRect(Offset.zero & size, Paint()..color = AppColors.surfaceAlt);
     final t = intro?.value ?? 1.0;
     final sx = size.width / _frame.width;
     final sy = size.height / _frame.height;

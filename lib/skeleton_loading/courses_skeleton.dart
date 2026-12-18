@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 /// Loading placeholder for [CoursesListScreen] — mirrors its section layout
 /// (title, overview card, continue-learning card, subject rows) so the page
@@ -89,8 +90,8 @@ class _ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const baseColor = Color(0xFFE9ECF1);
-    const highlightColor = Color(0xFFF6F7F9);
+    const baseColor = AppColors.surfaceMuted;
+    const highlightColor = AppColors.surfaceAlt;
 
     return AnimatedBuilder(
       animation: controller,

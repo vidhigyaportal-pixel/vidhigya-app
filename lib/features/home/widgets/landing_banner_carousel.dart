@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/models/landing_hero_banner.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 class LandingBannerCarousel extends StatefulWidget {
   const LandingBannerCarousel({
@@ -95,7 +96,7 @@ class _LandingBannerCarouselState extends State<LandingBannerCarousel> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x1F102A5C),
+              color: AppColors.shadowMedium,
               blurRadius: 18,
               offset: Offset(0, 6),
             ),
@@ -123,7 +124,7 @@ class _LandingBannerCarouselState extends State<LandingBannerCarousel> {
                         button: hasLink,
                         label: banner.alt?.trim().isNotEmpty == true
                             ? banner.alt!.trim()
-                            : 'Bansal Classes banner ${index + 1}',
+                            : 'Vidhigya banner ${index + 1}',
                         child: GestureDetector(
                           onTap: hasLink ? () => _openLink(banner.link) : null,
                           child: CachedNetworkImage(
@@ -136,7 +137,7 @@ class _LandingBannerCarouselState extends State<LandingBannerCarousel> {
                             errorWidget: (_, _, _) => const Center(
                               child: Icon(
                                 Icons.image_not_supported_outlined,
-                                color: Color(0xFF6B7280),
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ),
@@ -170,7 +171,7 @@ class _LandingBannerCarouselState extends State<LandingBannerCarousel> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: selected
-                                      ? const Color(0xFFF7892B)
+                                      ? AppColors.primary
                                       : Colors.white.withValues(alpha: 0.8),
                                   borderRadius: BorderRadius.circular(99),
                                   boxShadow: const [

@@ -69,6 +69,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           loc == '/forgot' || loc == '/forgot-otp' || loc == '/reset-password';
       if (loc == '/onboarding') return null;
       if (loc == '/phone-otp') return null;
+      // Legal pages are linked from the login screen, so they stay public.
+      if (loc == '/privacy-policy' || loc == '/terms-of-service') return null;
       debugPrint('[Router] loc=$loc signedIn=$signedIn');
       if (loc == '/profile-setup') {
         // A newly verified phone has no session until profile setup creates

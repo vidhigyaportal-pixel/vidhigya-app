@@ -1,11 +1,11 @@
 {
-    "name": "Bansal",
-    "short_name": "Bansal",
+    "name": "Vidhigya",
+    "short_name": "Vidhigya",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F97315",
-    "theme_color": "#F97315",
-    "description": "Bansal EdTech — Learn smarter, score higher.",
+    "background_color": "#F26F43",
+    "theme_color": "#F26F43",
+    "description": "Vidhigya — Learn smarter, score higher.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

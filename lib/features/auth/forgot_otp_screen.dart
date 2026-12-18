@@ -6,18 +6,19 @@ import 'package:go_router/go_router.dart';
 import '../../core/error/app_exception.dart';
 import 'data/auth_repository.dart';
 import '../../core/providers.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 abstract class _DS {
-  static const primary = Color(0xFF193F8F);
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const border = Color(0xFFE5E7EB);
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
+  static const primary = AppColors.primary;
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const border = AppColors.border;
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
 
   static const double s8 = 8;
   static const double s12 = 12;
@@ -454,7 +455,7 @@ class _OtpCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: (isComplete && !loading)
                       ? const LinearGradient(
-                          colors: [Color(0xFF2B5BB8), _DS.primary],
+                          colors: [AppColors.primary, _DS.primary],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         )
@@ -525,7 +526,7 @@ class _OtpCard extends StatelessWidget {
                       : const Text(
                           'Resend',
                           style: TextStyle(
-                            color: _DS.primary,
+                            color: AppColors.primaryText,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
@@ -574,7 +575,7 @@ class _OtpBox extends StatelessWidget {
         decoration: InputDecoration(
           counterText: '',
           filled: true,
-          fillColor: hasValue ? const Color(0xFFE8EDF9) : _DS.surface,
+          fillColor: hasValue ? AppColors.primaryLight : _DS.surface,
           contentPadding: EdgeInsets.zero,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(_DS.radiusMd),

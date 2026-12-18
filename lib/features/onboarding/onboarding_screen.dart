@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Slide data ─────────────────────────────────────────────────────────────
 class _Slide {
@@ -31,43 +32,43 @@ const _kSlides = [
   _Slide(
     image: 'assets/images/jee.png',
     examLabel: 'JEE',
-    examColor: Color(0xFF193F8F),
+    examColor: AppColors.primary,
     headline: 'Crack the Exam.\nBuild the Future.',
     description: 'Top-notch preparation for JEE\nMain & Advanced.',
     tagline: 'Your dream rank is a step away!',
-    accentColor: Color(0xFF193F8F),
-    bgColor: Color(0xFFFFF7F0),
+    accentColor: AppColors.primary,
+    bgColor: AppColors.primaryLight,
   ),
   _Slide(
     image: 'assets/images/neet.jpeg',
     examLabel: 'NEET',
-    examColor: Color(0xFF16A34A),
+    examColor: AppColors.success,
     headline: 'Dream. Prepare.\nBecome a Healer.',
     description: 'Comprehensive NEET preparation\nfor your medical career.',
     tagline: 'Every step today, heals tomorrow.',
-    accentColor: Color(0xFF16A34A),
-    bgColor: Color(0xFFF0FDF4),
+    accentColor: AppColors.success,
+    bgColor: AppColors.successLight,
   ),
   _Slide(
     image: 'assets/images/boards.png',
     examLabel: 'BOARD',
-    examColor: Color(0xFF2563EB),
+    examColor: AppColors.secondary,
     headline: 'Strong Concepts.\nBright Results.',
     description:
         'Excel in your board exams with\nconcept clarity and practice.',
     tagline: 'Strong basics. Endless possibilities.',
-    accentColor: Color(0xFF2563EB),
-    bgColor: Color(0xFFEFF6FF),
+    accentColor: AppColors.secondary,
+    bgColor: AppColors.secondaryLight,
   ),
   _Slide(
     image: 'assets/images/foundation.png',
     examLabel: 'FOUNDATION',
-    examColor: Color(0xFF193F8F),
+    examColor: AppColors.primary,
     headline: 'Strong Foundation.\nLimitless Future.',
     description: 'Build a strong base for JEE, NEET\nand beyond.',
     tagline: 'A strong start builds a strong future.',
-    accentColor: Color(0xFF193F8F),
-    bgColor: Color(0xFFFFF7F0),
+    accentColor: AppColors.primary,
+    bgColor: AppColors.primaryLight,
   ),
 ];
 
@@ -161,7 +162,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ),
@@ -205,7 +206,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF111827),
+                        color: AppColors.textPrimary,
                         height: 1.3,
                       ),
                     ),
@@ -222,7 +223,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 13.5,
-                        color: Color(0xFF6B7280),
+                        color: AppColors.textSecondary,
                         height: 1.55,
                       ),
                     ),
@@ -268,7 +269,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: i == _page
                               ? slide.accentColor
-                              : const Color(0xFFE2E8F0),
+                              : AppColors.border,
                           borderRadius: BorderRadius.circular(999),
                         ),
                       ),
@@ -326,7 +327,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 12.5,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textHint,
                         fontStyle: FontStyle.italic,
                       ),
                     ),

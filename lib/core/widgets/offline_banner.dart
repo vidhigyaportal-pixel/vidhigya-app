@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../network/connectivity_service.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 /// Wraps [child] and slides in a red "No internet" banner at the top
 /// whenever the device goes offline. Slides out automatically when back online.
@@ -35,7 +36,7 @@ class _BannerContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFEF4444),
+      color: AppColors.error,
       child: SafeArea(
         bottom: false,
         child: Padding(

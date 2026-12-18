@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 /// Loading placeholder for [StoreScreen] — mirrors its layout (title, navy
 /// E-Store hero, search bar, category band, Books / Module Packs toggle and
@@ -78,7 +79,7 @@ class _StoreSkeletonState extends State<StoreSkeleton>
 
         // ── Category band ──
         Container(
-          color: const Color(0xB3FCE6D2),
+          color: AppColors.primaryLight.withValues(alpha: 0.7),
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
           child: Row(
             children: [
@@ -139,7 +140,7 @@ class _ProductCardSkeleton extends StatelessWidget {
       child: Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: const Color(0xFFE9F0FB),
+          color: AppColors.secondaryLight,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
@@ -239,10 +240,10 @@ class _ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseColor = dark ? const Color(0xFF1E3A75) : const Color(0xFFE9ECF1);
+    final baseColor = dark ? AppColors.secondary : AppColors.surfaceMuted;
     final highlightColor = dark
-        ? const Color(0xFF2E4F92)
-        : const Color(0xFFF6F7F9);
+        ? AppColors.secondaryMid
+        : AppColors.surfaceAlt;
 
     return AnimatedBuilder(
       animation: controller,

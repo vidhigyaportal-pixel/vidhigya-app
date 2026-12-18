@@ -4,25 +4,26 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/error/app_exception.dart';
 import '../../core/services/supabase_service.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─────────────────────────────────────────────
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
+  static const error = AppColors.error;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
 
   static const double s4 = 4;
   static const double s6 = 6;
@@ -332,7 +333,7 @@ class _HeroCard extends StatelessWidget {
       padding: const EdgeInsets.all(DS.s20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFFF7A00), DS.primary],
+          colors: AppColors.heroGradient,
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -482,11 +483,11 @@ class _InstructionsCard extends StatelessWidget {
   const _InstructionsCard({required this.test});
 
   static const _legend = [
-    (Color(0xFFE5E7EB), Color(0xFF6B7280), 'Not Visited'),
-    (Color(0xFFEF4444), Colors.white, 'Not Answered'),
-    (Color(0xFF10B981), Colors.white, 'Answered'),
-    (Color(0xFF8B5CF6), Colors.white, 'Marked for Review'),
-    (Color(0xFF8B5CF6), Colors.white, 'Answered & Marked (evaluated)'),
+    (AppColors.border, AppColors.textSecondary, 'Not Visited'),
+    (AppColors.error, Colors.white, 'Not Answered'),
+    (AppColors.success, Colors.white, 'Answered'),
+    (AppColors.secondaryMid, Colors.white, 'Marked for Review'),
+    (AppColors.secondaryMid, Colors.white, 'Answered & Marked (evaluated)'),
   ];
 
   @override

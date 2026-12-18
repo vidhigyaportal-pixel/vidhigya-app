@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/supabase/supabase_client.dart' show realtimeEnabled;
 import 'models/live_class.dart';
 
 const _liveSelect =
@@ -15,16 +16,18 @@ final accessibleLiveClassesProvider =
 
       // Auto-refresh the list on any live_classes change, same as web's
       // postgres_changes subscription invalidating its query cache.
-      final channel = client
-          .channel('live_classes_list')
-          .onPostgresChanges(
-            event: PostgresChangeEvent.all,
-            schema: 'public',
-            table: 'live_classes',
-            callback: (_) => ref.invalidateSelf(),
-          )
-          .subscribe();
-      ref.onDispose(() => client.removeChannel(channel));
+      if (realtimeEnabled) {
+        final channel = client
+            .channel('live_classes_list')
+            .onPostgresChanges(
+              event: PostgresChangeEvent.all,
+              schema: 'public',
+              table: 'live_classes',
+              callback: (_) => ref.invalidateSelf(),
+            )
+            .subscribe();
+        ref.onDispose(() => client.removeChannel(channel));
+      }
 
       final data = await client
           .from('live_classes')

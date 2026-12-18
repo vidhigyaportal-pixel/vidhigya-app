@@ -7,15 +7,16 @@ import '../../core/providers.dart';
 import '../../core/supabase/supabase_client.dart';
 import '../enrollments/data/repositories/enrollments_repository.dart';
 import 'data/auth_repository.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Design tokens ──────────────────────────────────────────────────────────
 abstract class _C {
-  static const primary = Color(0xFF193F8F);
-  static const primaryBg = Color(0xFFE8EDF9); // single chip background
-  static const surface = Color(0xFFF9FAFB);
-  static const border = Color(0xFFE5E7EB);
-  static const textPrimary = Color(0xFF111827);
-  static const textSub = Color(0xFF6B7280);
+  static const primary = AppColors.primary;
+  static const primaryBg = AppColors.primaryLight; // single chip background
+  static const surface = AppColors.surfaceAlt;
+  static const border = AppColors.border;
+  static const textPrimary = AppColors.textPrimary;
+  static const textSub = AppColors.textSecondary;
 }
 
 // ── Data ───────────────────────────────────────────────────────────────────
@@ -398,7 +399,7 @@ class _TopBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: (active || passed)
                       ? _C.primary
-                      : const Color(0xFFE5E7EB),
+                      : AppColors.border,
                   borderRadius: BorderRadius.circular(999),
                 ),
               );
@@ -439,7 +440,7 @@ class _StepHeader extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         const Text(
-          "Let's customize your Bansal journey",
+          "Let's customize your Vidhigya journey",
           style: TextStyle(fontSize: 14, color: _C.textSub),
         ),
         const SizedBox(height: 32),
@@ -575,7 +576,7 @@ class _NameStep extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           const Text(
-            "Let's customize your Bansal journey",
+            "Let's customize your Vidhigya journey",
             style: TextStyle(fontSize: 14, color: _C.textSub),
           ),
           const SizedBox(height: 36),
@@ -599,7 +600,7 @@ class _NameStep extends StatelessWidget {
             ),
             decoration: InputDecoration(
               hintText: 'Enter your name',
-              hintStyle: const TextStyle(color: Color(0xFFD1D5DB)),
+              hintStyle: const TextStyle(color: AppColors.borderStrong),
               filled: true,
               fillColor: _C.surface,
               contentPadding: const EdgeInsets.symmetric(
@@ -613,7 +614,7 @@ class _NameStep extends StatelessWidget {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(
-                  color: error != null ? const Color(0xFFEF4444) : _C.primary,
+                  color: error != null ? AppColors.error : _C.primary,
                   width: 1.8,
                 ),
               ),
@@ -720,7 +721,7 @@ class _NameStep extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               error!,
-              style: const TextStyle(color: Color(0xFFEF4444), fontSize: 12.5),
+              style: const TextStyle(color: AppColors.error, fontSize: 12.5),
             ),
           ],
           const Spacer(),
@@ -881,7 +882,7 @@ class _ClassStep extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               error!,
-              style: const TextStyle(color: Color(0xFFEF4444), fontSize: 12.5),
+              style: const TextStyle(color: AppColors.error, fontSize: 12.5),
             ),
           ],
           const SizedBox(height: 24),

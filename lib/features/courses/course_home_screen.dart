@@ -9,20 +9,21 @@ import 'data/models/course.dart';
 import 'data/models/course_subject.dart';
 import '../enrollments/data/repositories/enrollments_repository.dart';
 import '../../core/error/app_exception.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
-const _kPrimary = Color(0xFF193F8F);
-const _kPrimaryLight = Color(0xFFE8EDF9);
-const _kSurface = Color(0xFFFFFFFF);
-const _kBorder = Color(0xFFE8EAF0);
-const _kText = Color(0xFF111827);
-const _kSub = Color(0xFF6B7280);
-const _kIndigo = Color(0xFF6366F1);
-const _kIndigoLight = Color(0xFFEEF2FF);
-const _kGreen = Color(0xFF10B981);
-const _kGreenLight = Color(0xFFECFDF5);
-const _kAmber = Color(0xFFF59E0B);
-const _kAmberLight = Color(0xFFFFFBEB);
-const _kRed = Color(0xFFEF4444);
+const _kPrimary = AppColors.primary;
+const _kPrimaryLight = AppColors.primaryLight;
+const _kSurface = AppColors.white;
+const _kBorder = AppColors.border;
+const _kText = AppColors.textPrimary;
+const _kSub = AppColors.textSecondary;
+const _kIndigo = AppColors.secondary;
+const _kIndigoLight = AppColors.secondaryLight;
+const _kGreen = AppColors.success;
+const _kGreenLight = AppColors.successLight;
+const _kAmber = AppColors.warning;
+const _kAmberLight = AppColors.warningLight;
+const _kRed = AppColors.error;
 
 // ─────────────────────────────────────────────
 // COURSE HOME SCREEN
@@ -124,7 +125,7 @@ class _CourseBody extends StatelessWidget {
                       '${subjects.length} Subject${subjects.length == 1 ? '' : 's'} available in this course',
                       style: const TextStyle(
                         fontSize: 13,
-                        color: _kPrimary,
+                        color: AppColors.primaryText,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -208,7 +209,7 @@ class _CourseHeader extends StatelessWidget {
         gradient: hasThumbnail
             ? null
             : const LinearGradient(
-                colors: [Color(0xFF1A2A4A), Color(0xFF162236)],
+                colors: [AppColors.secondary, AppColors.secondaryDark],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -224,9 +225,9 @@ class _CourseHeader extends StatelessWidget {
                     imageUrl: course!.thumbnailUrl!,
                     fit: BoxFit.cover,
                     placeholder: (ctx, url) =>
-                        Container(color: const Color(0xFF1A2A4A)),
+                        Container(color: AppColors.secondary),
                     errorWidget: (ctx, url, err) =>
-                        Container(color: const Color(0xFF1A2A4A)),
+                        Container(color: AppColors.secondary),
                   ),
                   Container(
                     decoration: const BoxDecoration(
@@ -332,7 +333,7 @@ class _TagPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
     decoration: BoxDecoration(
-      color: color ?? const Color(0xD9F97015), // primary 85%
+      color: color ?? AppColors.primary.withValues(alpha: 0.85), // primary 85%
       borderRadius: BorderRadius.circular(999),
     ),
     child: Text(
@@ -412,7 +413,7 @@ class _EducatorRow extends StatelessWidget {
           '+2k',
           style: TextStyle(
             fontSize: 10,
-            color: _kPrimary,
+            color: AppColors.primaryText,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -460,7 +461,7 @@ class _ModuleGrid extends StatelessWidget {
   const _ModuleGrid({required this.subjects, required this.courseId});
 
   static const _moduleConfigs = [
-    _ModuleConfig(_kRed, Color(0xFFFEF2F2)),
+    _ModuleConfig(_kRed, AppColors.errorLight),
     _ModuleConfig(_kIndigo, _kIndigoLight),
     _ModuleConfig(_kAmber, _kAmberLight),
     _ModuleConfig(_kGreen, _kGreenLight),
@@ -628,7 +629,7 @@ class _ExpiryBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isUrgent ? const Color(0xFFFEF2F2) : _kAmberLight,
+        color: isUrgent ? AppColors.errorLight : _kAmberLight,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: Color.fromRGBO(
@@ -670,7 +671,7 @@ class _ExpiryBanner extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
-                    color: isUrgent ? _kRed : const Color(0xFF92400E),
+                    color: isUrgent ? _kRed : AppColors.warningDark,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -713,14 +714,14 @@ class _EmptySubjects extends StatelessWidget {
           height: 72,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF2B5BB8), _kPrimary],
+              colors: [AppColors.primary, _kPrimary],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(20),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x38F97015), // primary 22%
+                color: AppColors.primaryShadow, // primary 22%
                 blurRadius: 12,
                 offset: Offset(0, 4),
               ),
@@ -769,7 +770,7 @@ class _LoadingState extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(16, topPad + 8, 16, 20),
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF1A2A4A), Color(0xFF162236)],
+              colors: [AppColors.secondary, AppColors.secondaryDark],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -825,7 +826,7 @@ class _ErrorState extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(16, topPad + 8, 16, 20),
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF1A2A4A), Color(0xFF162236)],
+              colors: [AppColors.secondary, AppColors.secondaryDark],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -862,7 +863,7 @@ class _ErrorState extends StatelessWidget {
                     width: 60,
                     height: 60,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFEF2F2),
+                      color: AppColors.errorLight,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: const Icon(

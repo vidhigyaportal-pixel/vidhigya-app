@@ -6,17 +6,18 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import 'data/courses_providers.dart';
 import 'data/models/course.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 abstract class _C {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLt = Color(0xFFE8EDF9);
-  static const free = Color(0xFF10B981);
-  static const surface = Color(0xFFFFFFFF);
-  static const border = Color(0xFFE5E7EB);
-  static const textPri = Color(0xFF111827);
-  static const textSub = Color(0xFF6B7280);
-  static const chipText = Color(0xFF374151);
+  static const primary = AppColors.primary;
+  static const primaryLt = AppColors.primaryLight;
+  static const free = AppColors.success;
+  static const surface = AppColors.white;
+  static const border = AppColors.border;
+  static const textPri = AppColors.textPrimary;
+  static const textSub = AppColors.textSecondary;
+  static const chipText = AppColors.textBody;
 }
 
 // ── Exam definitions ──────────────────────────────────────────────────────────
@@ -371,7 +372,7 @@ class _CourseCard extends ConsumerWidget {
                   Text(
                     (course.targetExam ?? '').toUpperCase(),
                     style: const TextStyle(
-                      color: _C.primary,
+                      color: AppColors.primaryText,
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.5,
@@ -396,7 +397,7 @@ class _CourseCard extends ConsumerWidget {
                     children: [
                       const Icon(
                         Icons.star_rounded,
-                        color: Color(0xFFFBBF24),
+                        color: AppColors.warning,
                         size: 14,
                       ),
                       const SizedBox(width: 3),
@@ -427,7 +428,7 @@ class _CourseCard extends ConsumerWidget {
                         Text(
                           '₹${course.price.toStringAsFixed(0)}',
                           style: const TextStyle(
-                            color: _C.primary,
+                            color: AppColors.primaryText,
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                           ),

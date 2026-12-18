@@ -90,7 +90,7 @@ class _LecturePlayerScreenState extends State<LecturePlayerScreen> {
                 children: [
                   const TabBar(
                     labelColor: AppColors.primary,
-                    unselectedLabelColor: AppColors.muted,
+                    unselectedLabelColor: AppColors.textSecondary,
                     indicatorColor: AppColors.primary,
                     tabs: [
                       Tab(text: 'Chapters'),
@@ -111,7 +111,7 @@ class _LecturePlayerScreenState extends State<LecturePlayerScreen> {
                                       : Icons.play_circle_outline,
                                   color: l.id == _lecture.id
                                       ? AppColors.primary
-                                      : AppColors.muted,
+                                      : AppColors.textSecondary,
                                 ),
                                 title: Text(l.title),
                                 subtitle: Text('${l.durationMin} min'),

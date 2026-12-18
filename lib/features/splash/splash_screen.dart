@@ -7,14 +7,15 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../auth/data/auth_repository.dart';
 import '../enrollments/data/repositories/enrollments_repository.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─────────────────────────────────────────────
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryDark = Color(0xFF102A63);
-  static const surface = Color(0xFFFFFFFF);
+  static const primary = AppColors.primary;
+  static const primaryDark = AppColors.secondary;
+  static const surface = AppColors.white;
 }
 
 // ─────────────────────────────────────────────
@@ -217,8 +218,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Color(0xFFFFAA55),
-                    Color(0xFF2B5BB8),
+                    AppColors.primarySoft,
+                    AppColors.primary,
                     DS.primary,
                     DS.primaryDark,
                   ],
@@ -278,7 +279,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     child: SlideTransition(
                       position: _brandSlide,
                       child: const Text(
-                        'Welcome to Bansal Smart: The Learning App',
+                        'Welcome to Vidhigya: The Learning App',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white,

@@ -1,4 +1,4 @@
-import 'package:bansal/features/courses/data/models/subtopic_video.dart';
+import 'package:vidhigya/features/courses/data/models/subtopic_video.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> videoJson({

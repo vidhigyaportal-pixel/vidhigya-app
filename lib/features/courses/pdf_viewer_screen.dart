@@ -162,7 +162,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
           widget.title,
           style: const TextStyle(
             fontWeight: FontWeight.w700,
-            color: AppColors.navy,
+            color: AppColors.textPrimary,
             fontSize: 16,
           ),
           overflow: TextOverflow.ellipsis,
@@ -174,7 +174,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
                 padding: const EdgeInsets.only(right: 4),
                 child: Text(
                   '${_currentPage + 1}/$_totalPages',
-                  style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
                 ),
               ),
             ),
@@ -211,7 +211,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'Loading PDF...',
-                    style: const TextStyle(color: AppColors.muted),
+                    style: const TextStyle(color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -226,13 +226,13 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
                     const Icon(
                       Icons.error_outline,
                       size: 48,
-                      color: AppColors.muted,
+                      color: AppColors.textSecondary,
                     ),
                     const SizedBox(height: 12),
                     const Text(
                       'Could not load PDF',
                       style: TextStyle(
-                        color: AppColors.navy,
+                        color: AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
@@ -241,7 +241,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
                     Text(
                       _error!,
                       style: const TextStyle(
-                        color: AppColors.muted,
+                        color: AppColors.textSecondary,
                         fontSize: 12,
                       ),
                       textAlign: TextAlign.center,

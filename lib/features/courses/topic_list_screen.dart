@@ -6,25 +6,26 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'data/courses_providers.dart';
 import 'data/models/course_topic.dart';
 import '../../core/error/app_exception.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─────────────────────────────────────────────
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
 
   static const double s8 = 8;
   static const double s10 = 10;
@@ -125,7 +126,7 @@ class _Header extends StatelessWidget {
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF2B5BB8), DS.primary],
+              colors: AppColors.heroGradient,
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -135,7 +136,7 @@ class _Header extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: Color(0x472B5BB8),
+                color: AppColors.shadowStrong,
                 blurRadius: 16,
                 offset: Offset(0, 6),
               ),
@@ -310,7 +311,7 @@ class _EmptyTopics extends StatelessWidget {
             height: 72,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF2B5BB8), DS.primary],
+                colors: [AppColors.primary, DS.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),

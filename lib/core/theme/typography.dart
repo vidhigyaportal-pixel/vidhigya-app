@@ -10,39 +10,39 @@ class AppTypography {
     return body.copyWith(
       displayLarge: heading.displayLarge?.copyWith(
         fontWeight: FontWeight.w800,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       displayMedium: heading.displayMedium?.copyWith(
         fontWeight: FontWeight.w800,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       headlineLarge: heading.headlineLarge?.copyWith(
         fontWeight: FontWeight.w800,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       headlineMedium: heading.headlineMedium?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       headlineSmall: heading.headlineSmall?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       titleLarge: heading.titleLarge?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       titleMedium: body.titleMedium?.copyWith(
         fontWeight: FontWeight.w600,
-        color: AppColors.navy,
+        color: AppColors.textPrimary,
       ),
       titleSmall: body.titleSmall?.copyWith(
         fontWeight: FontWeight.w600,
-        color: AppColors.navy2,
+        color: AppColors.textBody,
       ),
-      bodyLarge: body.bodyLarge?.copyWith(color: AppColors.navy2),
-      bodyMedium: body.bodyMedium?.copyWith(color: AppColors.navy2),
-      bodySmall: body.bodySmall?.copyWith(color: AppColors.muted),
+      bodyLarge: body.bodyLarge?.copyWith(color: AppColors.textBody),
+      bodyMedium: body.bodyMedium?.copyWith(color: AppColors.textBody),
+      bodySmall: body.bodySmall?.copyWith(color: AppColors.textSecondary),
       labelLarge: body.labelLarge?.copyWith(fontWeight: FontWeight.w600),
     );
   }

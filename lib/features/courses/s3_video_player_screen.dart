@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 import '../../core/services/s3_http_client.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 class S3VideoPlayerScreen extends StatefulWidget {
   final String videoUrl;
@@ -67,9 +68,9 @@ class _S3VideoPlayerScreenState extends State<S3VideoPlayerScreen> {
         // Chewie shows its own spinner while the controller is not yet initialized
         showControlsOnInitialize: false,
         materialProgressColors: ChewieProgressColors(
-          playedColor: const Color(0xFF193F8F),
-          handleColor: const Color(0xFF193F8F),
-          bufferedColor: const Color(0xFFFFD5B0),
+          playedColor: AppColors.primary,
+          handleColor: AppColors.primary,
+          bufferedColor: AppColors.primarySoft,
           backgroundColor: Colors.white24,
         ),
         deviceOrientationsAfterFullScreen: [DeviceOrientation.portraitUp],
@@ -191,7 +192,7 @@ class _S3VideoPlayerScreenState extends State<S3VideoPlayerScreen> {
             Expanded(
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFF0F172A),
+                color: AppColors.darkBackground,
                 padding: const EdgeInsets.all(20),
                 child: Text(
                   widget.title,
@@ -212,13 +213,13 @@ class _S3VideoPlayerScreenState extends State<S3VideoPlayerScreen> {
 
   Widget _buildSigningLoader() {
     return Container(
-      color: const Color(0xFF0F172A),
+      color: AppColors.darkBackground,
       child: const Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             CircularProgressIndicator(
-              color: Color(0xFF193F8F),
+              color: AppColors.primary,
               strokeWidth: 2.5,
             ),
             SizedBox(height: 14),
@@ -242,7 +243,7 @@ class _ErrorPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF0F172A),
+      color: AppColors.darkBackground,
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -272,7 +273,7 @@ class _ErrorPanel extends StatelessWidget {
           const SizedBox(height: 20),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF193F8F),
+              backgroundColor: AppColors.primary,
             ),
             onPressed: onRetry,
             icon: const Icon(Icons.refresh_rounded),

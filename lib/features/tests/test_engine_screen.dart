@@ -13,35 +13,35 @@ import 'data/question_image_resolver.dart';
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const primaryDark = Color(0xFF102A63);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const primaryDark = AppColors.secondary;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
-  static const warning = Color(0xFFF59E0B);
-  static const warningSurface = Color(0xFFFFFBEB);
-  static const indigo = Color(0xFF6366F1);
-  static const indigoLight = Color(0xFFEEF2FF);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
+  static const warning = AppColors.warning;
+  static const warningSurface = AppColors.warningLight;
+  static const indigo = AppColors.secondary;
+  static const indigoLight = AppColors.secondaryLight;
 
   // Test-platform redesign (Figma)
   static const canvas = AppColors.background; // plain off-white, no bubbles
-  static const lavender = Color(0xFFD3DCF8); // pills, letter discs, image well
-  static const navy = Color(0xFF1E3A8A); // Q badge, timer, Save & Next
-  static const danger = Color(0xFFF23B3B); // Submit
-  static const closeTint = Color(0xFFF9D9D9); // close button
-  static const ink = Color(0xFF111111);
+  static const lavender = AppColors.secondarySoft; // pills, letter discs, image well
+  static const navy = AppColors.secondary; // Q badge, timer
+  static const danger = AppColors.error; // Submit
+  static const closeTint = AppColors.errorLight; // close button
+  static const ink = AppColors.textPrimary;
   static const cardShadow = [
     BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 3)),
   ];
@@ -1489,12 +1489,12 @@ class _ProgressSection extends StatelessWidget {
             runSpacing: DS.s4,
             children: [
               _ProgressStat(
-                color: const Color(0xFF16A34A),
+                color: AppColors.success,
                 icon: LucideIcons.circleCheck,
                 label: '$answeredCount answered',
               ),
               _ProgressStat(
-                color: const Color(0xFFA3A3A3),
+                color: AppColors.textDisabled,
                 icon: LucideIcons.circle,
                 label: '${total - answeredCount} remaining',
               ),
@@ -1707,7 +1707,7 @@ class _QuestionHeader extends StatelessWidget {
                 border: Border.all(
                   color: marked
                       ? DS.warning.withValues(alpha: 0.6)
-                      : const Color(0xFF9CA3AF),
+                      : AppColors.textHint,
                 ),
               ),
               child: Row(
@@ -1752,7 +1752,7 @@ class _QuestionTextCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: DS.surface,
         borderRadius: BorderRadius.circular(DS.radiusMd),
-        border: Border.all(color: const Color(0xFFEDEDED)),
+        border: Border.all(color: AppColors.border),
         boxShadow: DS.cardShadow,
       ),
       child: Column(
@@ -1812,7 +1812,7 @@ class _ImageWell extends StatelessWidget {
     width: double.infinity,
     color: DS.lavender,
     alignment: Alignment.center,
-    child: Icon(icon, size: 40, color: const Color(0xFF6B7280)),
+    child: Icon(icon, size: 40, color: AppColors.textSecondary),
   );
 }
 
@@ -1943,7 +1943,7 @@ class _MatchColumnWidget extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: DS.primary,
+                      color: AppColors.primaryText,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -1956,7 +1956,7 @@ class _MatchColumnWidget extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: DS.primary,
+                      color: AppColors.primaryText,
                       letterSpacing: 0.8,
                     ),
                     textAlign: TextAlign.center,
@@ -2200,10 +2200,10 @@ class _OptionTile extends StatelessWidget {
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.all(DS.s10),
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFFF0F3FD) : DS.surface,
+            color: selected ? AppColors.secondaryLight : DS.surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? DS.navy : const Color(0xFFEDEDED),
+              color: selected ? DS.navy : AppColors.border,
               width: selected ? 2 : 1,
             ),
             boxShadow: DS.cardShadow,
@@ -2315,7 +2315,7 @@ class _BottomNav extends StatelessWidget {
       ),
       decoration: const BoxDecoration(
         color: DS.surface,
-        border: Border(top: BorderSide(color: Color(0xFFEFEFEF))),
+        border: Border(top: BorderSide(color: AppColors.divider)),
       ),
       child: Row(
         children: [
@@ -2338,13 +2338,13 @@ class _BottomNav extends StatelessWidget {
 
           const Spacer(),
 
-          // Save & Next — navy rectangle; green "Submit" on the last question
+          // Save & Next — orange primary CTA; green "Submit" on the last question
           SizedBox(
             height: 40,
             child: ElevatedButton(
               onPressed: submitting ? null : onNext,
               style: ElevatedButton.styleFrom(
-                backgroundColor: isLast ? DS.success : DS.navy,
+                backgroundColor: isLast ? DS.success : DS.primary,
                 disabledBackgroundColor: DS.border,
                 foregroundColor: Colors.white,
                 elevation: 0,
@@ -2840,7 +2840,7 @@ class _AutoSubmittedDialog extends StatelessWidget {
             const SizedBox(height: DS.s8),
             const Text(
               'You switched the test window 3 times. As per the exam policy, '
-              'your test has been submitted automatically. The Bansal team '
+              'your test has been submitted automatically. The Vidhigya team '
               'will review your attempt.',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -3001,7 +3001,7 @@ class _SubmitDialog extends StatelessWidget {
               height: 60,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF2B5BB8), DS.primary],
+                  colors: [AppColors.primary, DS.primary],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -3120,7 +3120,7 @@ class _SubmitDialog extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF2B5BB8), DS.primary],
+                        colors: [AppColors.primary, DS.primary],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),

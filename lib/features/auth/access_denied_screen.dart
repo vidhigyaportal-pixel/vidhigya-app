@@ -43,7 +43,7 @@ class AccessDeniedScreen extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  color: AppColors.navy,
+                  color: AppColors.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
@@ -52,7 +52,7 @@ class AccessDeniedScreen extends StatelessWidget {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
               ),
               const SizedBox(height: 18),
               FilledButton(

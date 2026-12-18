@@ -9,6 +9,7 @@ import '../profile/data/profile_providers.dart';
 import '../../core/providers.dart';
 import '../../core/theme/colors.dart';
 import '../../core/widgets/app_background.dart';
+import '../../core/widgets/brand_wordmark.dart';
 
 // ─────────────────────────────────────────────
 // HOME SHELL
@@ -139,12 +140,7 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
             // ── Logo ──
             Expanded(
               child: _LogoEntrance(
-                child: Image.asset(
-                  'assets/images/bansal-logo.webp',
-                  height: 30,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.centerLeft,
-                ),
+                child: const BrandWordmark(height: 30),
               ),
             ),
 
@@ -213,7 +209,7 @@ class _AvatarButton extends StatelessWidget {
           height: _size,
           clipBehavior: Clip.antiAlias,
           decoration: const BoxDecoration(
-            color: AppColors.primary,
+            color: AppColors.secondary,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
@@ -265,7 +261,7 @@ class _NotificationButton extends StatelessWidget {
     return IconButton(
       tooltip: 'Notifications',
       onPressed: onTap,
-      icon: const Icon(LucideIcons.bell, size: 26, color: AppColors.ink),
+      icon: const Icon(LucideIcons.bell, size: 26, color: AppColors.textPrimary),
     );
   }
 }
@@ -287,10 +283,10 @@ abstract class _NavMetrics {
   static const double iconSize = 24;
   static const slide = Duration(milliseconds: 300);
 
-  /// Active: navy icon + bold navy label. Inactive: muted grey (#6B7280,
-  /// ~4.8:1 on white).
+  /// Active: brand-orange icon + bold accessible-orange label. Inactive:
+  /// AppColors.textSecondary (5.2:1 on white).
   static const active = AppColors.primary;
-  static const inactive = AppColors.textSoft;
+  static const inactive = AppColors.textSecondary;
 }
 
 class _BottomNav extends StatelessWidget {
@@ -312,7 +308,7 @@ class _BottomNav extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         border: const Border(
-          top: BorderSide(color: Color(0xFFEDEFF3), width: 1),
+          top: BorderSide(color: AppColors.border, width: 1),
         ),
         boxShadow: [
           BoxShadow(
@@ -348,11 +344,11 @@ class _BottomNav extends StatelessWidget {
                     // reference image.
                     child: const DecoratedBox(
                       decoration: BoxDecoration(
-                        color: AppColors.navActive,
+                        color: AppColors.primaryLight,
                         borderRadius: BorderRadius.all(Radius.circular(20)),
                         boxShadow: [
                           BoxShadow(
-                            color: Color(0x2E1E293B),
+                            color: AppColors.shadowMedium,
                             blurRadius: 10,
                             offset: Offset(0, 5),
                           ),
@@ -401,7 +397,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Navy icon + bold label when active, muted grey otherwise.
+    // Orange icon + bold label when active, grey otherwise.
     final color = isActive ? _NavMetrics.active : _NavMetrics.inactive;
     Widget iconWidget = TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: color),
@@ -450,7 +446,8 @@ class _NavItem extends StatelessWidget {
                     fontFamily: DefaultTextStyle.of(context).style.fontFamily,
                     fontSize: 12,
                     fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-                    color: color,
+                    // Label text uses the accessible orange; the icon keeps the brand orange.
+                    color: isActive ? AppColors.primaryText : color,
                   ),
                   child: Text(label, maxLines: 1),
                 ),

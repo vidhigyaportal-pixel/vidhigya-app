@@ -1,4 +1,6 @@
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import '../config/app_config.dart';
+import '../config/brand_config.dart';
 import '../config/env.dart';
 
 typedef PaymentSuccessCallback = void Function(PaymentSuccessResponse);
@@ -9,12 +11,14 @@ class RazorpayService {
   static String get _keyId => Env.razorpayKeyId;
 
   final Razorpay _razorpay = Razorpay();
+  PaymentSuccessCallback? _onSuccess;
 
   void init({
     required PaymentSuccessCallback onSuccess,
     required PaymentFailureCallback onFailure,
     required PaymentExternalWalletCallback onExternalWallet,
   }) {
+    _onSuccess = onSuccess;
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, onSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, onFailure);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, onExternalWallet);
@@ -30,11 +34,26 @@ class RazorpayService {
     String? userName,
     String? userPhone,
   }) {
+    if (AppConfig.isDevelopmentMode) {
+      // DEVELOPMENT MODE: no payment gateway — simulate a successful payment.
+      Future<void>.delayed(const Duration(milliseconds: 600), () {
+        _onSuccess?.call(
+          PaymentSuccessResponse(
+            'pay_dev_${DateTime.now().millisecondsSinceEpoch}',
+            null,
+            null,
+            {'dev_mode': true, 'course_id': courseId},
+          ),
+        );
+      });
+      return;
+    }
+
     final options = <String, dynamic>{
       'key': _keyId,
       'amount': (amountInRupees * 100).toInt(),
       'currency': 'INR',
-      'name': 'Bansal',
+      'name': BrandConfig.appName,
       'description': courseName,
       'prefill': {
         'contact': userPhone ?? '',

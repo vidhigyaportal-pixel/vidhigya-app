@@ -1,5 +1,5 @@
-import 'package:bansal/features/tests/test_engine_screen.dart';
-import 'package:bansal/features/tests/test_response_sheet_screen.dart';
+import 'package:vidhigya/features/tests/test_engine_screen.dart';
+import 'package:vidhigya/features/tests/test_response_sheet_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

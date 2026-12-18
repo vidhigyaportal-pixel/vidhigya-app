@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../../core/error/app_exception.dart';
 import 'data/auth_repository.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─── Import DS from login_screen.dart (or move DS to a shared file) ───
 // Make sure DS class is accessible here. Ideally move DS to:
@@ -16,23 +17,23 @@ import 'data/auth_repository.dart';
 //     and import across all screens.
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const primaryDark = Color(0xFF102A63);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const primaryDark = AppColors.secondary;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
 
-  static const border = Color(0xFFE5E7EB);
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
 
   static const double s4 = 4;
   static const double s6 = 6;
@@ -709,7 +710,7 @@ class _FormCard extends StatelessWidget {
                     child: const Text(
                       'Login',
                       style: TextStyle(
-                        color: DS.primary,
+                        color: AppColors.primaryText,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
@@ -941,7 +942,7 @@ class _PrimaryButton extends StatelessWidget {
           gradient: onTap == null
               ? null
               : const LinearGradient(
-                  colors: [Color(0xFF2B5BB8), DS.primary],
+                  colors: [AppColors.primary, DS.primary],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),

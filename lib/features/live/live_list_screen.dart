@@ -4,30 +4,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'data/live_providers.dart';
 import 'data/models/live_class.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─────────────────────────────────────────────
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const primaryDark = Color(0xFF102A63);
-  static const accent = Color(0xFFFF7A00);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const primaryDark = AppColors.secondary;
+  static const accent = AppColors.primary;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const warning = Color(0xFFF59E0B);
-  static const warningSurface = Color(0xFFFFFBEB);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const warning = AppColors.warning;
+  static const warningSurface = AppColors.warningLight;
 
   static const double s3 = 3;
   static const double s4 = 4;
@@ -49,10 +50,10 @@ abstract class DS {
 
 // Subject → gradient colors, matching the web app's subjectColors map.
 const Map<String, List<Color>> _subjectColors = {
-  'Physics': [Color(0xFF3B82F6), Color(0xFF2563EB)],
-  'Chemistry': [Color(0xFF22C55E), Color(0xFF16A34A)],
-  'Mathematics': [Color(0xFFA855F7), Color(0xFF9333EA)],
-  'Biology': [Color(0xFFEC4899), Color(0xFFDB2777)],
+  'Physics': [AppColors.secondaryMid, AppColors.secondary],
+  'Chemistry': [AppColors.primary, AppColors.primaryDark],
+  'Mathematics': [AppColors.secondaryMid, AppColors.secondary],
+  'Biology': [AppColors.primary, AppColors.primaryDark],
 };
 
 List<Color> _colorsFor(String subject) =>
@@ -159,14 +160,14 @@ class _LiveHero extends StatelessWidget {
       padding: const EdgeInsets.all(DS.s20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [DS.primary, DS.accent, DS.accent],
+          colors: AppColors.heroGradient,
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(DS.radiusXl),
         boxShadow: [
           BoxShadow(
-            color: DS.primary.withValues(alpha: 0.30),
+            color: AppColors.shadowStrong,
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -360,7 +361,7 @@ class _LiveNowCard extends StatelessWidget {
                   Text(
                     lc.subject.toUpperCase(),
                     style: const TextStyle(
-                      color: DS.primary,
+                      color: AppColors.primaryText,
                       fontSize: 9.5,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.3,
@@ -397,7 +398,7 @@ class _LiveNowCard extends StatelessWidget {
                         context.push('/live/${lc.id}');
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DS.error,
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(vertical: DS.s8),

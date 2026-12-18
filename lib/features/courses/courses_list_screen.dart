@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/brand_config.dart';
 import '../../core/error/app_exception.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/theme/colors.dart';
@@ -20,16 +21,16 @@ import 'data/models/course_subject.dart';
 
 // ── Design tokens — navy, matching the rest of the app ─────────────────────
 abstract class _C {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLt = Color(0xFFEAF0FC);
-  static const indigo = Color(0xFF6366F1);
-  static const textSub = Color(0xFF6B7280);
-  static const peachTile = Color(0xFFFDEEDC);
-  static const lavenderTile = Color(0xFFEEEFFC);
-  static const cream = Color(0xFFF6EAD8);
+  static const primary = AppColors.primary;
+  static const primaryLt = AppColors.secondaryLight;
+  static const indigo = AppColors.secondary;
+  static const textSub = AppColors.textSecondary;
+  static const peachTile = AppColors.primaryLight;
+  static const lavenderTile = AppColors.secondaryLight;
+  static const cream = AppColors.primaryLight;
 
   static const cardShadow = [
-    BoxShadow(color: Color(0x14102A5C), blurRadius: 18, offset: Offset(0, 6)),
+    BoxShadow(color: AppColors.shadowSoft, blurRadius: 18, offset: Offset(0, 6)),
   ];
 }
 
@@ -114,7 +115,7 @@ class CoursesListScreen extends ConsumerWidget {
             if (items.isEmpty) {
               return _EmptyState(
                 onBrowse: () => launchUrl(
-                  Uri.parse('https://bansal.ac.in/courses'),
+                  Uri.parse(BrandConfig.coursesUrl()),
                   mode: LaunchMode.externalApplication,
                 ),
               );
@@ -152,7 +153,7 @@ class CoursesListScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.3,
                     ),
                   ),
@@ -218,7 +219,7 @@ class CoursesListScreen extends ConsumerWidget {
 }
 
 /// Alternating blue / peach list tints from the design.
-Color _rowTint(int i) => i.isEven ? AppColors.tileBlue : _C.peachTile;
+Color _rowTint(int i) => i.isEven ? AppColors.secondaryLight : _C.peachTile;
 
 // ── Section title ────────────────────────────────────────────────────────
 class _SectionTitle extends StatelessWidget {
@@ -231,7 +232,7 @@ class _SectionTitle extends StatelessWidget {
     style: const TextStyle(
       fontSize: 13,
       fontWeight: FontWeight.w700,
-      color: AppColors.ink,
+      color: AppColors.secondary,
       letterSpacing: 0.3,
     ),
   );
@@ -265,11 +266,11 @@ class _OverviewCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 18, 14, 18),
       decoration: BoxDecoration(
-        color: AppColors.deepNavy,
+        color: AppColors.secondary,
         borderRadius: BorderRadius.circular(26),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x33102A5C),
+            color: AppColors.shadowStrong,
             blurRadius: 20,
             offset: Offset(0, 8),
           ),
@@ -290,7 +291,7 @@ class _OverviewCard extends StatelessWidget {
                       vertical: 7,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.orange,
+                      color: AppColors.primary,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     // Wraps at word boundaries; long course names stay
@@ -347,7 +348,7 @@ class _OverviewCard extends StatelessWidget {
                       Expanded(
                         child: _StatTile(
                           icon: LucideIcons.trophy,
-                          iconColor: AppColors.orange,
+                          iconColor: AppColors.primary,
                           tint: _C.peachTile,
                           value: '${featured.percent}%',
                           label: 'Completed',
@@ -374,7 +375,7 @@ class _OverviewCard extends StatelessWidget {
                         child: _StatTile(
                           icon: LucideIcons.bookOpenText,
                           iconColor: _C.primary,
-                          tint: AppColors.tileBlue,
+                          tint: AppColors.secondaryLight,
                           value: '${items.length}',
                           label: 'Enrolled',
                           order: 2,
@@ -384,7 +385,7 @@ class _OverviewCard extends StatelessWidget {
                       Expanded(
                         child: _StatTile(
                           icon: LucideIcons.play,
-                          iconColor: AppColors.orange,
+                          iconColor: AppColors.primary,
                           tint: _C.peachTile,
                           value: '$inProgress',
                           label: 'In Progress',
@@ -431,7 +432,7 @@ class _WeekBars extends StatelessWidget {
               width: 9,
               height: _minBar + (_maxBar - _minBar) * ratio,
               decoration: BoxDecoration(
-                color: i == today ? AppColors.orange : _C.cream,
+                color: i == today ? AppColors.primary : _C.cream,
                 borderRadius: BorderRadius.circular(999),
               ),
             ).withMotion(
@@ -517,7 +518,7 @@ class _StatTile extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.ink,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ),
@@ -531,7 +532,7 @@ class _StatTile extends StatelessWidget {
                 child: Text(
                   label,
                   maxLines: 1,
-                  style: const TextStyle(fontSize: 10, color: _C.primary),
+                  style: const TextStyle(fontSize: 10, color: AppColors.primaryText),
                 ),
               ),
             ],
@@ -555,15 +556,15 @@ class _StatTile extends StatelessWidget {
 
 // ── Subject → gradient colors, matching the web app's subjectGradient map ──
 const Map<String, List<Color>> _subjectGradient = {
-  'Physics': [_C.primary, Color(0xFF102A63)],
-  'Chemistry': [Color(0xFFFF7A00), Color(0xFFCC5F00)],
-  'Maths': [Color(0xFFFF7A00), _C.primary],
-  'Mathematics': [Color(0xFFFF7A00), _C.primary],
-  'Biology': [Color(0xFFFF7A00), Color(0xFFCC5F00)],
+  'Physics': [_C.primary, AppColors.secondary],
+  'Chemistry': [AppColors.primary, AppColors.primaryDark],
+  'Maths': [AppColors.primary, _C.primary],
+  'Mathematics': [AppColors.primary, _C.primary],
+  'Biology': [AppColors.primary, AppColors.primaryDark],
 };
 
 List<Color> _gradientFor(String? subject) =>
-    _subjectGradient[subject] ?? const [_C.primary, Color(0xFFFF7A00)];
+    _subjectGradient[subject] ?? const [_C.primary, AppColors.primary];
 
 /// Course thumbnail with the subject gradient behind it as a fallback.
 class _Thumbnail extends StatelessWidget {
@@ -648,7 +649,7 @@ class _ContinueCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.orange,
+                          color: AppColors.primaryText,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -664,7 +665,7 @@ class _ContinueCard extends StatelessWidget {
                               fontSize: 13,
                               height: 1.3,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.ink,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                         ),
@@ -687,8 +688,8 @@ class _ContinueCard extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: item.percent / 100,
                         minHeight: 8,
-                        backgroundColor: const Color(0xFFE5E7EB),
-                        color: AppColors.orange,
+                        backgroundColor: AppColors.border,
+                        color: AppColors.primary,
                       ),
                     ),
                   ],
@@ -877,7 +878,7 @@ class _ListRow extends StatelessWidget {
                           fontSize: 13,
                           height: 1.3,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.ink,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -943,7 +944,7 @@ class _EmptyState extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.ink,
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -961,7 +962,7 @@ class _EmptyState extends StatelessWidget {
                 child: ElevatedButton.icon(
                   onPressed: onBrowse,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.deepNavy,
+                    backgroundColor: AppColors.secondary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(

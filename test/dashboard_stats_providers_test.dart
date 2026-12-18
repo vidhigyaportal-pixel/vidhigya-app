@@ -1,4 +1,4 @@
-import 'package:bansal/features/profile/data/dashboard_stats_providers.dart';
+import 'package:vidhigya/features/profile/data/dashboard_stats_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

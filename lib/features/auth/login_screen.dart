@@ -2,17 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../core/config/app_config.dart';
+import '../../core/config/brand_config.dart';
+import '../../core/dev/dev_credentials.dart';
 import 'data/auth_repository.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const bg = Color(0xFFFFFFFF);
-  static const surface = Color(0xFFF9FAFB);
-  static const border = Color(0xFFE5E7EB);
-  static const textPrimary = Color(0xFF111827);
-  static const textSub = Color(0xFF6B7280);
-  static const error = Color(0xFFEF4444);
+  static const primary = AppColors.primary;
+  static const bg = AppColors.white;
+  static const surface = AppColors.surfaceAlt;
+  static const border = AppColors.border;
+  static const textPrimary = AppColors.textPrimary;
+  static const textSub = AppColors.textSecondary;
+  static const error = AppColors.error;
 }
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -81,7 +84,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(40, 12, 40, 0),
                   child: Image.asset(
-                    'assets/images/login.png',
+                    'assets/images/loginNew.png',
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -104,7 +107,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
-                              'Welcome to Bansal',
+                              'Welcome to ${BrandConfig.appName}',
                               style: TextStyle(
                                 fontSize: 26,
                                 fontWeight: FontWeight.w800,
@@ -123,6 +126,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
 
                             const SizedBox(height: 28),
+
+                            if (AppConfig.devAuthEnabled) ...[
+                              const _DevLoginHint(),
+                              const SizedBox(height: 20),
+                            ],
 
                             const Text(
                               'Phone Number',
@@ -197,7 +205,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       decoration: const InputDecoration(
                                         hintText: 'Enter your mobile number',
                                         hintStyle: TextStyle(
-                                          color: Color(0xFFD1D5DB),
+                                          color: AppColors.borderStrong,
                                           fontSize: 14,
                                         ),
                                         border: InputBorder.none,
@@ -286,15 +294,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               style: TextStyle(fontSize: 12, color: DS.textSub),
                             ),
                             GestureDetector(
-                              onTap: () => launchUrl(
-                                Uri.parse('https://bansal.ac.in/terms'),
-                                mode: LaunchMode.externalApplication,
-                              ),
+                              onTap: () => context.push('/terms-of-service'),
                               child: const Text(
                                 'Terms of Service',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: DS.primary,
+                                  color: AppColors.primaryText,
                                   fontWeight: FontWeight.w600,
                                   decoration: TextDecoration.underline,
                                   decorationColor: DS.primary,
@@ -306,15 +311,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               style: TextStyle(fontSize: 12, color: DS.textSub),
                             ),
                             GestureDetector(
-                              onTap: () => launchUrl(
-                                Uri.parse('https://bansal.ac.in/privacy'),
-                                mode: LaunchMode.externalApplication,
-                              ),
+                              onTap: () => context.push('/privacy-policy'),
                               child: const Text(
                                 'Privacy Policy',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: DS.primary,
+                                  color: AppColors.primaryText,
                                   fontWeight: FontWeight.w600,
                                   decoration: TextDecoration.underline,
                                   decorationColor: DS.primary,
@@ -331,6 +333,48 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Development-mode notice with the static test credentials. Only built when
+/// [AppConfig.devAuthEnabled] is true, which is never the case in release.
+class _DevLoginHint extends StatelessWidget {
+  const _DevLoginHint();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.primaryLight,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.primarySoft),
+      ),
+      child: const Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.developer_mode_rounded,
+            size: 18,
+            color: AppColors.primaryText,
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Development mode - no SMS is sent.\n'
+              'Mobile: ${DevCredentials.phone}   OTP: ${DevCredentials.otp}',
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.45,
+                color: AppColors.primaryText,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

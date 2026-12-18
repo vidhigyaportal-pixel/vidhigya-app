@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Design tokens — mirrors lib/features/tests/test_result_screen.dart's DS class ──
 abstract class _DS {
-  static const primaryDark = Color(0xFF102A63);
-  static const surface = Color(0xFFFFFFFF);
-  static const border = Color(0xFFE5E7EB);
+  static const primaryDark = AppColors.secondary;
+  static const surface = AppColors.white;
+  static const border = AppColors.border;
 }
 
 /// Loading placeholder for [TestResultScreen] — mirrors its exact section
@@ -117,7 +118,7 @@ class _ScoreHeroSkeleton extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF2B5BB8), _DS.primaryDark],
+          colors: [AppColors.primary, _DS.primaryDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -234,7 +235,7 @@ class _LockedCardSkeleton extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
+        color: AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _DS.border),
       ),
@@ -311,7 +312,7 @@ class _ScorecardSkeleton extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
+        color: AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -469,10 +470,10 @@ class _ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseColor = dark ? const Color(0xFF2B4A8F) : const Color(0xFFE9ECF1);
+    final baseColor = dark ? AppColors.secondary : AppColors.surfaceMuted;
     final highlightColor = dark
-        ? const Color(0xFF3D5FA6)
-        : const Color(0xFFF6F7F9);
+        ? AppColors.secondaryMid
+        : AppColors.surfaceAlt;
 
     return AnimatedBuilder(
       animation: controller,

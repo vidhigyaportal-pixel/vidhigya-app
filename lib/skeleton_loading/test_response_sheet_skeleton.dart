@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Design tokens — mirrors lib/features/tests/test_response_sheet_screen.dart's DS class ──
 abstract class _DS {
-  static const surface = Color(0xFFFFFFFF);
-  static const border = Color(0xFFE5E7EB);
+  static const surface = AppColors.white;
+  static const border = AppColors.border;
 }
 
 /// Loading placeholder for [TestResponseSheetScreen] — mirrors its exact
@@ -230,8 +231,8 @@ class _ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const baseColor = Color(0xFFE9ECF1);
-    const highlightColor = Color(0xFFF6F7F9);
+    const baseColor = AppColors.surfaceMuted;
+    const highlightColor = AppColors.surfaceAlt;
 
     return AnimatedBuilder(
       animation: controller,

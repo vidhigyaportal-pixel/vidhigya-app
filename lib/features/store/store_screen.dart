@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/brand_config.dart';
 import '../../core/supabase/supabase_client.dart';
 import '../../core/theme/colors.dart';
 import '../../core/widgets/motion.dart';
@@ -39,7 +40,7 @@ class _StoreProduct {
   factory _StoreProduct.book(Map<String, dynamic> row) => _StoreProduct(
     id: row['id'] as String,
     slug: row['slug'] as String,
-    title: row['title'] as String? ?? 'Bansal Book',
+    title: row['title'] as String? ?? 'Vidhigya Book',
     subtitle: row['author'] as String?,
     coverUrl: row['cover_url'] as String?,
     targetExam: row['target_exam'] as String?,
@@ -52,7 +53,7 @@ class _StoreProduct {
   factory _StoreProduct.pack(Map<String, dynamic> row) => _StoreProduct(
     id: row['id'] as String,
     slug: row['slug'] as String,
-    title: row['title'] as String? ?? 'Bansal Module Pack',
+    title: row['title'] as String? ?? 'Vidhigya Module Pack',
     subtitle: 'Module Pack',
     coverUrl: row['cover_url'] as String?,
     targetExam: row['target_exam'] as String?,
@@ -64,8 +65,8 @@ class _StoreProduct {
 
   Uri get webUri => Uri.parse(
     kind == _ProductKind.book
-        ? 'https://www.bansal.ac.in/e-store/$slug'
-        : 'https://www.bansal.ac.in/e-store/pack/$slug',
+        ? BrandConfig.bookUrl(slug)
+        : BrandConfig.modulePackUrl(slug),
   );
 }
 
@@ -109,15 +110,15 @@ final _storeCatalogProvider = FutureProvider.autoDispose<_StoreCatalog>((
 });
 
 // ── Design tokens (Figma) ─────────────────────────────────────────────────
-const _ink = AppColors.ink;
-const _soft = Color(0xFF6B7280);
-const _peachBand = Color(0xFFFCE6D2);
-const _peachChip = Color(0xFFFDEEDC);
-const _blueChip = Color(0xFFE6EDF8);
-const _cardInfo = Color(0xFFE9F0FB);
-const _heroTagline = Color(0xFFF7C948);
+const _ink = AppColors.textPrimary;
+const _soft = AppColors.textSecondary;
+const _peachBand = AppColors.primaryLight;
+const _peachChip = AppColors.primaryLight;
+const _blueChip = AppColors.secondaryLight;
+const _cardInfo = AppColors.secondaryLight;
+const _heroTagline = AppColors.primarySoft;
 const _shadow = [
-  BoxShadow(color: Color(0x1F102A5C), blurRadius: 14, offset: Offset(0, 5)),
+  BoxShadow(color: AppColors.shadowMedium, blurRadius: 14, offset: Offset(0, 5)),
 ];
 
 // ── Motion — paced from the Store section of the Figma prototype video ─────
@@ -421,7 +422,7 @@ class _SectionTitle extends StatelessWidget {
     style: const TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w700,
-      color: _ink,
+      color: AppColors.secondary,
       letterSpacing: 0.2,
     ),
   );
@@ -436,11 +437,11 @@ class _StoreHero extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 22, 24, 26),
       decoration: BoxDecoration(
-        color: AppColors.deepNavy,
+        color: AppColors.secondary,
         borderRadius: BorderRadius.circular(24),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x33102A5C),
+            color: AppColors.shadowStrong,
             blurRadius: 20,
             offset: Offset(0, 8),
           ),
@@ -458,11 +459,11 @@ class _StoreHero extends StatelessWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.orange,
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Text(
-                    'BANSAL E-STORE',
+                    'VIDHIGYA E-STORE',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 17,
@@ -505,7 +506,7 @@ class _SearchBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: AppColors.border),
         boxShadow: _shadow,
       ),
       child: Row(
@@ -536,7 +537,7 @@ class _SearchBar extends StatelessWidget {
                 hintText: hint,
                 hintStyle: const TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF9CA3AF),
+                  color: AppColors.textHint,
                 ),
                 filled: false,
                 isDense: true,
@@ -638,10 +639,10 @@ class _CategoryChip extends StatelessWidget {
     final bg = selected ? AppColors.primary : (peach ? _peachChip : _blueChip);
     final fg = selected
         ? Colors.white
-        : (peach ? AppColors.orange : AppColors.primary);
+        : (peach ? AppColors.primary : AppColors.primary);
     final border = selected
         ? AppColors.primary
-        : (peach ? AppColors.orange.withValues(alpha: 0.5) : Colors.white);
+        : (peach ? AppColors.primary.withValues(alpha: 0.5) : Colors.white);
 
     return Semantics(
       button: true,
@@ -660,7 +661,7 @@ class _CategoryChip extends StatelessWidget {
               border: Border.all(color: border),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x1A102A5C),
+                  color: AppColors.shadowSoft,
                   blurRadius: 4,
                   offset: Offset(0, 2),
                 ),
@@ -695,7 +696,7 @@ class _StoreTabs extends StatelessWidget {
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(6),
-      border: Border.all(color: const Color(0xFFD1D5DB)),
+      border: Border.all(color: AppColors.borderStrong),
       boxShadow: _shadow,
     ),
     child: Row(
@@ -753,7 +754,7 @@ class _TabButton extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: selected ? AppColors.orange : Colors.transparent,
+                  color: selected ? AppColors.primary : Colors.transparent,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 // Shrinks slightly on narrow phones so "Module Packs" is never
@@ -806,7 +807,7 @@ class _ProductCard extends StatelessWidget {
         : (product.kind == _ProductKind.pack ? 'MODULE PACK' : null);
     final author = product.subtitle?.isNotEmpty == true
         ? product.subtitle!
-        : (product.classLevel ?? 'Bansal Classes');
+        : (product.classLevel ?? BrandConfig.appName);
 
     // The whole card is the tap target (it opens the product page); it
     // shrinks a little under the finger. The cart button and link inside get
@@ -829,7 +830,7 @@ class _ProductCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: ColoredBox(
-                    color: const Color(0xFFFFF4EB),
+                    color: AppColors.primaryLight,
                     child: product.coverUrl?.isNotEmpty == true
                         ? Image.network(
                             product.coverUrl!,
@@ -872,7 +873,7 @@ class _ProductCard extends StatelessWidget {
                           author,
                           maxLines: 1,
                           style: const TextStyle(
-                            color: AppColors.primary,
+                            color: AppColors.primaryText,
                             fontSize: 12,
                           ),
                         ),
@@ -896,7 +897,7 @@ class _ProductCard extends StatelessWidget {
                               child: Text(
                                 '₹${_price(product.originalPrice!)}',
                                 style: const TextStyle(
-                                  color: Color(0xFF9CA3AF),
+                                  color: AppColors.textHint,
                                   fontSize: 9.5,
                                   decoration: TextDecoration.lineThrough,
                                 ),
@@ -912,7 +913,7 @@ class _ProductCard extends StatelessWidget {
                                 width: 30,
                                 height: 30,
                                 decoration: BoxDecoration(
-                                  color: AppColors.orange,
+                                  color: AppColors.primary,
                                   borderRadius: BorderRadius.circular(7),
                                 ),
                                 child: const Icon(
@@ -967,7 +968,7 @@ class _Tag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
       decoration: BoxDecoration(
-        color: accent ? const Color(0xFFFCD9B8) : const Color(0xFFD9DEE7),
+        color: accent ? AppColors.primarySoft : AppColors.borderStrong,
         borderRadius: BorderRadius.circular(3),
       ),
       child: Text(
@@ -975,7 +976,7 @@ class _Tag extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: accent ? AppColors.orange : _soft,
+          color: accent ? AppColors.primary : _soft,
           fontSize: 7,
           fontWeight: FontWeight.w600,
         ),
@@ -993,7 +994,7 @@ class _ProductPlaceholder extends StatelessWidget {
     child: Icon(
       kind == _ProductKind.book ? LucideIcons.bookOpen : LucideIcons.archive,
       size: 44,
-      color: AppColors.orange,
+      color: AppColors.primary,
     ),
   );
 }

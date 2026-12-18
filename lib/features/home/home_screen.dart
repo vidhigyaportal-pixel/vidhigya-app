@@ -35,7 +35,7 @@ abstract class DS {
 
   /// Soft drop shadow used by every floating card in the Figma design.
   static const cardShadow = [
-    BoxShadow(color: Color(0x14102A5C), blurRadius: 18, offset: Offset(0, 6)),
+    BoxShadow(color: AppColors.shadowSoft, blurRadius: 18, offset: Offset(0, 6)),
   ];
 }
 
@@ -187,7 +187,7 @@ class HomeScreen extends ConsumerWidget {
                 child: _QuickAccessTile(
                   icon: LucideIcons.bookOpen200,
                   label: 'My courses',
-                  color: AppColors.tileBlue,
+                  color: AppColors.secondaryLight,
                   revealAt: _Motion.at(4),
                   onTap: () => context.go('/courses'),
                 ).entrance(context, 4),
@@ -197,7 +197,7 @@ class HomeScreen extends ConsumerWidget {
                 child: _QuickAccessTile(
                   icon: LucideIcons.clipboardList200,
                   label: 'My Test',
-                  color: AppColors.tileLavender,
+                  color: AppColors.primaryLight,
                   revealAt: _Motion.at(5),
                   onTap: () => context.go('/tests'),
                 ).entrance(context, 5),
@@ -286,7 +286,7 @@ class _Greeting extends StatelessWidget {
         fontSize: 22,
         height: 1.25,
         fontWeight: FontWeight.w700,
-        color: AppColors.ink,
+        color: AppColors.textPrimary,
         letterSpacing: -0.3,
       ),
     );
@@ -345,8 +345,8 @@ class _MomentumCard extends StatelessWidget {
       child: LinearProgressIndicator(
         value: value,
         minHeight: 8,
-        backgroundColor: const Color(0xFF3D5C9C),
-        valueColor: const AlwaysStoppedAnimation(AppColors.orange),
+        backgroundColor: AppColors.secondaryMid,
+        valueColor: const AlwaysStoppedAnimation(AppColors.primary),
       ),
     );
     return GestureDetector(
@@ -354,11 +354,11 @@ class _MomentumCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(DS.s20, DS.s20, DS.s20, DS.s24),
         decoration: BoxDecoration(
-          color: AppColors.deepNavy,
+          color: AppColors.secondary,
           borderRadius: BorderRadius.circular(DS.radiusXl),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x33102A5C),
+              color: AppColors.shadowStrong,
               blurRadius: 20,
               offset: Offset(0, 8),
             ),
@@ -370,7 +370,7 @@ class _MomentumCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.orange,
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
@@ -474,14 +474,14 @@ class _QuickAccessTile extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 46, color: AppColors.ink),
+              Icon(icon, size: 46, color: AppColors.textPrimary),
               const SizedBox(height: DS.s8),
               Text(
                 label,
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.ink,
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
@@ -510,7 +510,7 @@ class _SectionHeader extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: AppColors.ink,
+              color: AppColors.secondary,
               letterSpacing: 0.3,
             ),
           ),
@@ -526,7 +526,7 @@ class _SectionHeader extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                  color: AppColors.primaryText,
                 ),
               ),
             ),
@@ -584,13 +584,13 @@ class _WeeklyProgressCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.ink,
+                  color: AppColors.textPrimary,
                 ),
               ).reveal(context, barsStart + const Duration(milliseconds: 250)),
               const SizedBox(height: DS.s20),
               const Text(
                 'Study Time',
-                style: TextStyle(fontSize: 10, color: AppColors.textSoft),
+                style: TextStyle(fontSize: 10, color: AppColors.textSecondary),
               ).reveal(context, barsStart + const Duration(milliseconds: 500)),
             ],
           ),
@@ -611,8 +611,8 @@ class _WeeklyProgressCard extends StatelessWidget {
                     height: height,
                     decoration: BoxDecoration(
                       color: i == todayIndex
-                          ? AppColors.orange
-                          : AppColors.barIdle,
+                          ? AppColors.primary
+                          : AppColors.secondarySoft,
                       borderRadius: BorderRadius.circular(999),
                     ),
                   );
@@ -640,7 +640,7 @@ class _WeeklyProgressCard extends StatelessWidget {
                           _days[i],
                           style: const TextStyle(
                             fontSize: 10,
-                            color: AppColors.textSoft,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -687,11 +687,11 @@ class _TodayCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: DS.s16, vertical: DS.s24),
       child: Column(
         children: [
-          const Icon(LucideIcons.calendar, size: 28, color: AppColors.barIdle),
+          const Icon(LucideIcons.calendar, size: 28, color: AppColors.secondarySoft),
           const SizedBox(height: DS.s10),
           const Text(
             'No classes today',
-            style: TextStyle(fontSize: 13.5, color: AppColors.textSoft),
+            style: TextStyle(fontSize: 13.5, color: AppColors.textSecondary),
           ),
           const SizedBox(height: DS.s4),
           GestureDetector(
@@ -701,7 +701,7 @@ class _TodayCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: AppColors.primaryText,
               ),
             ),
           ),
@@ -734,7 +734,7 @@ class _ContinueLearningCard extends StatelessWidget {
             const Icon(
               LucideIcons.sparkles,
               size: 28,
-              color: AppColors.barIdle,
+              color: AppColors.secondarySoft,
             ),
             const SizedBox(height: DS.s10),
             const Text(
@@ -742,14 +742,14 @@ class _ContinueLearningCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: AppColors.ink,
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: DS.s4),
             const Text(
               'Open My Course to start your first lesson.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12.5, color: AppColors.textSoft),
+              style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
             ),
             const SizedBox(height: DS.s16),
             SizedBox(
@@ -757,7 +757,7 @@ class _ContinueLearningCard extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: onOpenCourse,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.deepNavy,
+                  backgroundColor: AppColors.secondary,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(horizontal: DS.s20),
@@ -787,10 +787,10 @@ class _ContinueLearningCard extends StatelessWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: AppColors.tileBlue,
+                color: AppColors.secondaryLight,
                 borderRadius: BorderRadius.circular(DS.radiusMd),
               ),
-              child: const Icon(LucideIcons.bookOpen, color: AppColors.ink),
+              child: const Icon(LucideIcons.bookOpen, color: AppColors.textPrimary),
             ),
             const SizedBox(width: DS.s14),
             Expanded(
@@ -805,13 +805,13 @@ class _ContinueLearningCard extends StatelessWidget {
                       fontSize: 14,
                       height: 1.3,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   const Text(
                     'Continue where you left off',
-                    style: TextStyle(fontSize: 12, color: AppColors.textSoft),
+                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -819,7 +819,7 @@ class _ContinueLearningCard extends StatelessWidget {
             const Icon(
               LucideIcons.chevronRight,
               size: 18,
-              color: AppColors.textSoft,
+              color: AppColors.textSecondary,
             ),
           ],
         ),

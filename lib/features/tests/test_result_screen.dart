@@ -11,34 +11,35 @@ import '../../core/widgets/app_background.dart';
 import '../../core/widgets/motion.dart';
 import '../../skeleton_loading/test_result_skeleton.dart';
 import 'data/scorecard_pdf.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ─────────────────────────────────────────────
 // 💡 Move DS to lib/core/theme/design_system.dart
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const primaryDark = Color(0xFF102A63);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const primaryDark = AppColors.secondary;
 
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const surfaceVariant = Color(0xFFF9FAFB);
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const surfaceVariant = AppColors.surfaceAlt;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const textHint = Color(0xFFD1D5DB);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const textHint = AppColors.borderStrong;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
-  static const warning = Color(0xFFF59E0B);
-  static const warningSurface = Color(0xFFFFFBEB);
-  static const indigo = Color(0xFF6366F1);
-  static const indigoLight = Color(0xFFEEF2FF);
-  static const muted = Color(0xFF94A3B8);
-  static const orange = Color(0xFFF97316);
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
+  static const warning = AppColors.warning;
+  static const warningSurface = AppColors.warningLight;
+  static const indigo = AppColors.secondary;
+  static const indigoLight = AppColors.secondaryLight;
+  static const muted = AppColors.textHint;
+  static const orange = AppColors.primary;
 
   static const double s2 = 2;
   static const double s4 = 4;
@@ -493,20 +494,20 @@ class _TestResultScreenState extends State<TestResultScreen> {
 // RESULT DESIGN TOKENS (Figma result screen)
 // ─────────────────────────────────────────────
 abstract class R {
-  static const headerNavy = Color(0xFF14307A); // app bar + score card
-  static const buttonNavy = Color(0xFF1E3A8A); // primary buttons
-  static const paleBlue = Color(0xFF8FA8E6); // secondary text on navy
-  static const ink = Color(0xFF111111);
-  static const cardBorder = Color(0xFFECECEC);
-  static const correct = Color(0xFF16A34A);
-  static const wrong = Color(0xFFEF3B3B);
-  static const unattempted = Color(0xFF8E9DB5);
-  static const scoreBar = Color(0xFFF26B1D);
+  static const headerNavy = AppColors.secondary; // app bar + score card
+  static const buttonNavy = AppColors.primary; // primary buttons (orange CTA)
+  static const paleBlue = AppColors.secondarySoft; // secondary text on navy
+  static const ink = AppColors.textPrimary;
+  static const cardBorder = AppColors.border;
+  static const correct = AppColors.success;
+  static const wrong = AppColors.error;
+  static const unattempted = AppColors.textHint;
+  static const scoreBar = AppColors.primary;
 
   static BoxDecoration card({bool outlined = false}) => BoxDecoration(
     color: DS.surface,
     borderRadius: BorderRadius.circular(14),
-    border: Border.all(color: outlined ? const Color(0xFFDADDE3) : cardBorder),
+    border: Border.all(color: outlined ? AppColors.borderStrong : cardBorder),
     boxShadow: const [
       BoxShadow(color: Color(0x0F000000), blurRadius: 10, offset: Offset(0, 3)),
     ],
@@ -550,7 +551,7 @@ class _ScoreHero extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x3314307A),
+            color: AppColors.shadowStrong,
             blurRadius: 18,
             offset: Offset(0, 8),
           ),
@@ -744,7 +745,7 @@ class _LockedRankCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: const BoxDecoration(
-              color: Color(0xFFE6ECF8),
+              color: AppColors.secondaryLight,
               shape: BoxShape.circle,
             ),
             child: const Icon(LucideIcons.lock, color: R.headerNavy, size: 20),
@@ -848,7 +849,7 @@ class _RankCard extends StatelessWidget {
       (
         rank.topperScore?.toStringAsFixed(1) ?? '—',
         'Topper Score',
-        const Color(0xFF14A37F),
+        AppColors.success,
       ),
       (
         rank.averageScore?.toStringAsFixed(1) ?? '—',
@@ -910,7 +911,7 @@ class _StatGrid extends StatelessWidget {
       (LucideIcons.x, R.wrong, '${bundle.wrong}', 'WRONG'),
       (
         LucideIcons.minus,
-        const Color(0xFF94A3B8),
+        AppColors.textHint,
         '${bundle.unattempted}',
         'UNATTEMPTED',
       ),
@@ -1239,12 +1240,12 @@ class _SubjectBarChart extends StatelessWidget {
                     drawVerticalLine: false,
                     horizontalInterval: interval,
                     getDrawingHorizontalLine: (_) =>
-                        const FlLine(color: Color(0xFFEDEDED), strokeWidth: 1),
+                        const FlLine(color: AppColors.border, strokeWidth: 1),
                   ),
                   borderData: FlBorderData(
                     show: true,
                     border: const Border(
-                      bottom: BorderSide(color: Color(0xFFBDBDBD)),
+                      bottom: BorderSide(color: AppColors.textDisabled),
                     ),
                   ),
                   titlesData: FlTitlesData(
@@ -1384,7 +1385,7 @@ class _SubjectBreakdownCard extends StatelessWidget {
   static const _head = TextStyle(
     fontSize: 11.5,
     fontWeight: FontWeight.w600,
-    color: Color(0xFF4B5563),
+    color: AppColors.textBody,
     letterSpacing: 0.2,
   );
   static const _cell = TextStyle(fontSize: 12.5, color: R.ink);
@@ -1397,7 +1398,7 @@ class _SubjectBreakdownCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: DS.s10),
       decoration: BoxDecoration(
         border: divider
-            ? const Border(bottom: BorderSide(color: Color(0xFFF0F0F0)))
+            ? const Border(bottom: BorderSide(color: AppColors.divider))
             : null,
       ),
       child: Row(
@@ -1462,7 +1463,7 @@ class _SubjectBreakdownCard extends StatelessWidget {
                   Text(
                     '${subjects[i].correct}',
                     style: _cell.copyWith(
-                      color: const Color(0xFF14A37F),
+                      color: AppColors.success,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -1567,7 +1568,7 @@ class _OutlineAction extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             backgroundColor: DS.surface.withValues(alpha: 0.85),
             foregroundColor: color,
-            side: const BorderSide(color: Color(0xFF6B7280)),
+            side: const BorderSide(color: AppColors.textSecondary),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),
@@ -1657,7 +1658,7 @@ class _ReattemptCardState extends State<_ReattemptCard> {
             'attempt from the test page.',
             style: TextStyle(
               fontSize: 14,
-              color: Color(0xFF6B7280),
+              color: AppColors.textSecondary,
               height: 1.45,
             ),
           ),
@@ -1740,7 +1741,7 @@ class _ReattemptCardState extends State<_ReattemptCard> {
                             : () => setState(() => _showForm = false),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: R.ink,
-                          side: const BorderSide(color: Color(0xFF6B7280)),
+                          side: const BorderSide(color: AppColors.textSecondary),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5),
                           ),

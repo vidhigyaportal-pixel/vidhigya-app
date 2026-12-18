@@ -17,20 +17,20 @@ import 'data/tests_providers.dart';
 // Design tokens (Figma)
 // ─────────────────────────────────────────────
 abstract class DS {
-  static const ink = AppColors.ink;
-  static const soft = Color(0xFF6B7280);
-  static const tileBlue = Color(0xFFE6EDF8);
-  static const sectionBlue = Color(0xFFE9F0FB);
-  static const sectionPeach = Color(0xFFFDEEDC);
-  static const rowBeige = Color(0xFFEFE5D9);
-  static const success = Color(0xFF10B981);
-  static const warning = Color(0xFFF59E0B);
-  static const error = Color(0xFFEF4444);
-  static const indigo = Color(0xFF6366F1);
-  static const sky = Color(0xFF0EA5E9);
+  static const ink = AppColors.textPrimary;
+  static const soft = AppColors.textSecondary;
+  static const tileBlue = AppColors.secondaryLight;
+  static const sectionBlue = AppColors.secondaryLight;
+  static const sectionPeach = AppColors.primaryLight;
+  static const rowBeige = AppColors.border;
+  static const success = AppColors.success;
+  static const warning = AppColors.warning;
+  static const error = AppColors.error;
+  static const indigo = AppColors.secondary;
+  static const sky = AppColors.secondaryMid;
 
   static const shadow = [
-    BoxShadow(color: Color(0x1F102A5C), blurRadius: 12, offset: Offset(0, 4)),
+    BoxShadow(color: AppColors.shadowMedium, blurRadius: 12, offset: Offset(0, 4)),
   ];
 }
 
@@ -202,7 +202,7 @@ class _TestsListScreenState extends ConsumerState<TestsListScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: DS.ink,
+                      color: AppColors.secondary,
                       letterSpacing: 0.2,
                     ),
                   ),
@@ -264,11 +264,11 @@ class _TestsHero extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
       decoration: BoxDecoration(
-        color: AppColors.deepNavy,
+        color: AppColors.secondary,
         borderRadius: BorderRadius.circular(24),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x33102A5C),
+            color: AppColors.shadowStrong,
             blurRadius: 20,
             offset: Offset(0, 8),
           ),
@@ -294,7 +294,7 @@ class _TestsHero extends ConsumerWidget {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.orange,
+                              color: AppColors.primary,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Text(
@@ -818,7 +818,7 @@ class _ErrorState extends StatelessWidget {
             ElevatedButton(
               onPressed: onRetry,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.deepNavy,
+                backgroundColor: AppColors.secondary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(999),

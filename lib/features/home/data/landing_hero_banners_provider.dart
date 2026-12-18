@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/supabase/supabase_client.dart' show realtimeEnabled;
 import 'models/landing_hero_banner.dart';
 
 const _bannerSelect = 'id, image_url, alt, link, sort_order';
@@ -12,16 +13,18 @@ final landingHeroBannersProvider =
     FutureProvider.autoDispose<List<LandingHeroBanner>>((ref) async {
       final client = Supabase.instance.client;
 
-      final channel = client
-          .channel('app_landing_hero_banners')
-          .onPostgresChanges(
-            event: PostgresChangeEvent.all,
-            schema: 'public',
-            table: 'landing_hero_banners',
-            callback: (_) => ref.invalidateSelf(),
-          )
-          .subscribe();
-      ref.onDispose(() => client.removeChannel(channel));
+      if (realtimeEnabled) {
+        final channel = client
+            .channel('app_landing_hero_banners')
+            .onPostgresChanges(
+              event: PostgresChangeEvent.all,
+              schema: 'public',
+              table: 'landing_hero_banners',
+              callback: (_) => ref.invalidateSelf(),
+            )
+            .subscribe();
+        ref.onDispose(() => client.removeChannel(channel));
+      }
 
       final data = await client
           .from('landing_hero_banners')

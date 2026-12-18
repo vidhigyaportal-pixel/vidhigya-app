@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/config/app_config.dart';
+import '../../../core/dev/dev_credentials.dart';
 import '../../../core/supabase/supabase_client.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/providers.dart';
@@ -52,6 +54,15 @@ class AuthRepository {
   /// wired in as the `prpsms-send-otp` / `prpsms-verify-otp` edge functions
   /// instead (same ones the web app uses).
   Future<void> sendPhoneOtp({required String phone}) async {
+    // DEVELOPMENT MODE: only the static test number may sign in. No SMS is
+    // sent — the local mock backend answers the OTP request.
+    if (AppConfig.devAuthEnabled && !DevCredentials.isDevPhone(phone)) {
+      throw Exception(
+        'This number is not enabled in development mode. '
+        'Use the test number ${DevCredentials.phone}.',
+      );
+    }
+
     // Google Play review account: no SMS is sent for this one fixed number.
     if (_isReviewPhone(phone)) return;
 
@@ -101,6 +112,17 @@ class AuthRepository {
     required String phone,
     required String token,
   }) async {
+    // DEVELOPMENT MODE: validate the static credentials locally, then follow
+    // the normal flow below — the mock backend issues a local session.
+    if (AppConfig.devAuthEnabled) {
+      if (!DevCredentials.isDevPhone(phone)) {
+        throw Exception('This number is not enabled in development mode.');
+      }
+      if (token.trim() != DevCredentials.otp) {
+        throw Exception('Invalid OTP');
+      }
+    }
+
     if (_isReviewPhone(phone)) {
       if (token != _reviewOtp) {
         throw Exception('Invalid OTP');

@@ -1,6 +1,6 @@
-import 'package:bansal/features/tests/data/models/app_test.dart';
-import 'package:bansal/features/tests/data/models/test_attempt.dart';
-import 'package:bansal/features/tests/data/tests_providers.dart';
+import 'package:vidhigya/features/tests/data/models/app_test.dart';
+import 'package:vidhigya/features/tests/data/models/test_attempt.dart';
+import 'package:vidhigya/features/tests/data/tests_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 AppTest cbtTest({required DateTime endsAt}) => AppTest(

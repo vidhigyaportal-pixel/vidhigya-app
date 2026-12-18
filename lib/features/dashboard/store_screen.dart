@@ -25,7 +25,7 @@ class StoreScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [AppColors.navy, AppColors.navy2],
+                colors: [AppColors.textPrimary, AppColors.textBody],
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -60,7 +60,7 @@ class StoreScreen extends ConsumerWidget {
           const Text(
             'Premium courses',
             style: TextStyle(
-              color: AppColors.navy,
+              color: AppColors.textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w800,
             ),
@@ -124,7 +124,7 @@ class _StoreCard extends StatelessWidget {
                   Text(
                     course.title,
                     style: const TextStyle(
-                      color: AppColors.navy,
+                      color: AppColors.textPrimary,
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
                     ),
@@ -135,7 +135,7 @@ class _StoreCard extends StatelessWidget {
                   Text(
                     course.educator,
                     style: const TextStyle(
-                      color: AppColors.muted,
+                      color: AppColors.textSecondary,
                       fontSize: 12,
                     ),
                   ),
@@ -145,7 +145,7 @@ class _StoreCard extends StatelessWidget {
                       Text(
                         '$symbol${discounted.toStringAsFixed(0)}',
                         style: const TextStyle(
-                          color: AppColors.primary,
+                          color: AppColors.primaryText,
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
                         ),
@@ -154,7 +154,7 @@ class _StoreCard extends StatelessWidget {
                       Text(
                         '$symbol${course.price.toStringAsFixed(0)}',
                         style: const TextStyle(
-                          color: AppColors.muted,
+                          color: AppColors.textSecondary,
                           fontSize: 12,
                           decoration: TextDecoration.lineThrough,
                         ),
@@ -166,13 +166,13 @@ class _StoreCard extends StatelessWidget {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.teal.withValues(alpha: 0.15),
+                          color: AppColors.success.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
                           '30% OFF',
                           style: TextStyle(
-                            color: AppColors.teal,
+                            color: AppColors.success,
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                           ),

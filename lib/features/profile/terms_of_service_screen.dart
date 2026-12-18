@@ -6,21 +6,22 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../core/error/app_exception.dart';
 import '../../core/services/supabase_service.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 abstract class DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryMid = Color(0xFF2B5BB8);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const primaryDark = Color(0xFF102A63);
+  static const primary = AppColors.primary;
+  static const primaryMid = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const primaryDark = AppColors.secondary;
 
-  static const background = Color(0xFFF6F7FB);
-  static const surface = Color(0xFFFFFFFF);
+  static const background = AppColors.surfaceAlt;
+  static const surface = AppColors.white;
 
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const border = AppColors.border;
 
-  static const error = Color(0xFFEF4444);
+  static const error = AppColors.error;
 
   static const double s6 = 6;
   static const double s8 = 8;
@@ -265,7 +266,7 @@ class _TermsHeader extends StatelessWidget {
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [DS.primaryMid, DS.primary, DS.primaryDark],
+                      colors: [AppColors.secondaryMid, AppColors.secondary, AppColors.secondaryDark],
                       stops: [0, 0.55, 1],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -343,7 +344,7 @@ class _TermsHeader extends StatelessWidget {
                           Text(
                             updatedAt != null
                                 ? 'Last updated: ${DateFormat('d MMMM y').format(updatedAt!.toLocal())}'
-                                : 'Terms and conditions for using Bansal Classes services.',
+                                : 'Terms and conditions for using Vidhigya services.',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -575,7 +576,7 @@ class _FooterNote extends StatelessWidget {
           const SizedBox(width: DS.s12),
           const Expanded(
             child: Text(
-              'This policy applies to the Bansal Classes app and website. '
+              'This policy applies to the Vidhigya app and website. '
               'Pull down to refresh for the latest version.',
               style: TextStyle(
                 color: DS.primaryDark,

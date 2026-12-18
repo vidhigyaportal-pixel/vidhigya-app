@@ -4,19 +4,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/error/app_exception.dart';
 import 'data/auth_repository.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 abstract class _DS {
-  static const primary = Color(0xFF193F8F);
-  static const primaryLight = Color(0xFFE8EDF9);
-  static const background = Color(0xFFFFFBF8);
-  static const surface = Color(0xFFFFFFFF);
-  static const textPrimary = Color(0xFF111827);
-  static const textSecondary = Color(0xFF6B7280);
-  static const border = Color(0xFFE5E7EB);
-  static const error = Color(0xFFEF4444);
-  static const errorSurface = Color(0xFFFEF2F2);
-  static const success = Color(0xFF10B981);
-  static const successSurface = Color(0xFFECFDF5);
+  static const primary = AppColors.primary;
+  static const primaryLight = AppColors.primaryLight;
+  static const background = AppColors.background;
+  static const surface = AppColors.white;
+  static const textPrimary = AppColors.textPrimary;
+  static const textSecondary = AppColors.textSecondary;
+  static const border = AppColors.border;
+  static const error = AppColors.error;
+  static const errorSurface = AppColors.errorLight;
+  static const success = AppColors.success;
+  static const successSurface = AppColors.successLight;
   static const double s4 = 4;
   static const double s8 = 8;
   static const double s12 = 12;
@@ -330,7 +331,7 @@ class _Card extends StatelessWidget {
                 vertical: _DS.s12,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFFE8EDF9),
+                color: AppColors.primaryLight,
                 borderRadius: BorderRadius.circular(_DS.radiusMd),
                 border: Border.all(
                   color: _DS.primary.withValues(alpha: 0.25),
@@ -351,7 +352,7 @@ class _Card extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: _DS.primary,
+                        color: AppColors.primaryText,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -367,7 +368,7 @@ class _Card extends StatelessWidget {
             const SizedBox(height: _DS.s12),
             _Instruction(
               number: '2',
-              text: 'Find the email from Bansal Scholars',
+              text: 'Find the email from Vidhigya',
             ),
             const SizedBox(height: _DS.s12),
             _Instruction(
@@ -451,7 +452,7 @@ class _Instruction extends StatelessWidget {
           width: 26,
           height: 26,
           decoration: const BoxDecoration(
-            color: Color(0xFFE8EDF9),
+            color: AppColors.primaryLight,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
@@ -460,7 +461,7 @@ class _Instruction extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w800,
-              color: _DS.primary,
+              color: AppColors.primaryText,
             ),
           ),
         ),

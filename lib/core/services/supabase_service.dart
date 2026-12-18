@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../config/env.dart';
+import '../supabase/supabase_client.dart' as core;
 
 class SupabaseService {
   SupabaseService._();
@@ -17,7 +17,7 @@ class SupabaseService {
 class SupabaseConfig {
   SupabaseConfig._();
 
-  // Validate required environment variables are present.
-  static bool get isConfigured =>
-      Env.supabaseUrl.isNotEmpty && Env.supabaseAnonKey.isNotEmpty;
+  // Validate required environment variables are present (always true in
+  // development mode, where the local mock backend is used).
+  static bool get isConfigured => core.SupabaseConfig.isConfigured;
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 /// Loading placeholder for [TestsListScreen] — mirrors its layout (title,
 /// navy hero with three stats, numbered test-type cards).
@@ -82,10 +83,10 @@ class _ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseColor = dark ? const Color(0xFF2B4A8F) : const Color(0xFFE9ECF1);
+    final baseColor = dark ? AppColors.secondary : AppColors.surfaceMuted;
     final highlightColor = dark
-        ? const Color(0xFF3D5FA6)
-        : const Color(0xFFF6F7F9);
+        ? AppColors.secondaryMid
+        : AppColors.surfaceAlt;
 
     return AnimatedBuilder(
       animation: controller,

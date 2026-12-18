@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 class YoutubePlayerScreen extends StatefulWidget {
   final String videoUrl;
@@ -217,11 +218,11 @@ class _YoutubePlayerScreenState extends State<YoutubePlayerScreen> {
             controller: _controller,
             onReady: _loadAvailableQualities,
             showVideoProgressIndicator: true,
-            progressIndicatorColor: const Color(0xFF193F8F),
+            progressIndicatorColor: AppColors.primary,
             progressColors: const ProgressBarColors(
-              playedColor: Color(0xFF193F8F),
-              handleColor: Color(0xFF193F8F),
-              bufferedColor: Color(0xFFFFD5B0),
+              playedColor: AppColors.primary,
+              handleColor: AppColors.primary,
+              bufferedColor: AppColors.primarySoft,
               backgroundColor: Colors.black26,
             ),
             topActions: const [SizedBox.shrink()],
@@ -262,11 +263,11 @@ class _YoutubePlayerScreenState extends State<YoutubePlayerScreen> {
                   controller: _controller,
                   onReady: _loadAvailableQualities,
                   showVideoProgressIndicator: true,
-                  progressIndicatorColor: const Color(0xFF193F8F),
+                  progressIndicatorColor: AppColors.primary,
                   progressColors: const ProgressBarColors(
-                    playedColor: Color(0xFF193F8F),
-                    handleColor: Color(0xFF193F8F),
-                    bufferedColor: Color(0xFFFFD5B0),
+                    playedColor: AppColors.primary,
+                    handleColor: AppColors.primary,
+                    bufferedColor: AppColors.primarySoft,
                     backgroundColor: Colors.black26,
                   ),
                   topActions: const [SizedBox.shrink()],
@@ -331,11 +332,11 @@ class _YoutubePlayerScreenState extends State<YoutubePlayerScreen> {
               controller: _controller,
               onReady: _loadAvailableQualities,
               showVideoProgressIndicator: true,
-              progressIndicatorColor: const Color(0xFF193F8F),
+              progressIndicatorColor: AppColors.primary,
               progressColors: const ProgressBarColors(
-                playedColor: Color(0xFF193F8F),
-                handleColor: Color(0xFF193F8F),
-                bufferedColor: Color(0xFFFFD5B0),
+                playedColor: AppColors.primary,
+                handleColor: AppColors.primary,
+                bufferedColor: AppColors.primarySoft,
                 backgroundColor: Colors.black26,
               ),
               topActions: const [SizedBox.shrink()],
@@ -349,7 +350,7 @@ class _YoutubePlayerScreenState extends State<YoutubePlayerScreen> {
               child: SingleChildScrollView(
                 child: Container(
                   width: double.infinity,
-                  color: const Color(0xFF0F172A),
+                  color: AppColors.darkBackground,
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -364,7 +365,7 @@ class _YoutubePlayerScreenState extends State<YoutubePlayerScreen> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      const Divider(color: Color(0xFF1E293B)),
+                      const Divider(color: AppColors.textPrimary),
                       const SizedBox(height: 12),
                       GestureDetector(
                         onTap: _enterFullScreen,
@@ -372,14 +373,14 @@ class _YoutubePlayerScreenState extends State<YoutubePlayerScreen> {
                           children: [
                             Icon(
                               Icons.fullscreen_rounded,
-                              color: Color(0xFF193F8F),
+                              color: AppColors.primary,
                               size: 18,
                             ),
                             SizedBox(width: 8),
                             Text(
                               'Tap to watch in fullscreen',
                               style: TextStyle(
-                                color: Color(0xFF193F8F),
+                                color: AppColors.primaryText,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),

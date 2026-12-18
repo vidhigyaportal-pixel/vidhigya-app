@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:vidhigya/core/theme/colors.dart';
 
 // ── Design tokens — mirrors lib/features/home/home_screen.dart's DS class ──
 abstract class _DS {
-  static const surface = Color(0xFFFFFFFF);
-  static const border = Color(0xFFE5E7EB);
+  static const surface = AppColors.white;
+  static const border = AppColors.border;
 
   static const double s8 = 8;
   static const double s14 = 14;
@@ -131,9 +132,9 @@ class _BannerCarouselSkeleton extends StatelessWidget {
               begin: Alignment(-1.0 - controller.value * 2, 0),
               end: Alignment(1.0 - controller.value * 2, 0),
               colors: const [
-                Color(0xFFE9ECF1),
-                Color(0xFFF6F7F9),
-                Color(0xFFE9ECF1),
+                AppColors.surfaceMuted,
+                AppColors.surfaceAlt,
+                AppColors.surfaceMuted,
               ],
               stops: const [0.35, 0.5, 0.65],
             ),
@@ -238,8 +239,8 @@ class _ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const baseColor = Color(0xFFE9ECF1);
-    const highlightColor = Color(0xFFF6F7F9);
+    const baseColor = AppColors.surfaceMuted;
+    const highlightColor = AppColors.surfaceAlt;
 
     return AnimatedBuilder(
       animation: controller,

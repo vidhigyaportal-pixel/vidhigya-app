@@ -1,23 +1,26 @@
 import 'dart:typed_data';
 
 import 'package:file_saver/file_saver.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show Color, rootBundle;
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../../../core/theme/colors.dart';
 import '../../../core/services/supabase_service.dart';
 
 // ─────────────────────────────────────────────
 // Brand colors — mirrors the web app's generateAdminStyleReportPdf.ts
 // ─────────────────────────────────────────────
-final _navy = PdfColor.fromInt(0xFF1E293B);
-final _orange = PdfColor.fromInt(0xFFF97316);
-final _green = PdfColor.fromInt(0xFF10B981);
-final _red = PdfColor.fromInt(0xFFEF4444);
-final _amber = PdfColor.fromInt(0xFFF59E0B);
-final _gray = PdfColor.fromInt(0xFF6B7280);
-final _lightGray = PdfColor.fromInt(0xFFF3F4F6);
+// PDF colours come from the central AppColors palette.
+PdfColor _pdf(Color c) => PdfColor.fromInt(c.toARGB32());
+final _navy = _pdf(AppColors.secondary);
+final _orange = _pdf(AppColors.primary);
+final _green = _pdf(AppColors.success);
+final _red = _pdf(AppColors.error);
+final _amber = _pdf(AppColors.warning);
+final _gray = _pdf(AppColors.textSecondary);
+final _lightGray = _pdf(AppColors.surfaceMuted);
 
 class ScorecardQuestion {
   final int position;
@@ -328,7 +331,7 @@ Future<void> generateAndShareScorecard(ScorecardInput input) async {
             child: pw.Image(logo, width: 220, height: 220),
           ),
         pw.Text(
-          'BANSAL CLASSES PVT. LTD.',
+          'VIDHIGYA',
           style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
           textAlign: pw.TextAlign.center,
         ),
